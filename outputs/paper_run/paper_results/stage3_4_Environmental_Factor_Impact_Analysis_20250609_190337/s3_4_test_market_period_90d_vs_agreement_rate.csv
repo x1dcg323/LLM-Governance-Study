@@ -1,0 +1,2 @@
+Feature,Test,F_or_H_Statistic,p_value,Levene_p_value,Significant
+market_period_90d,Kruskal-Wallis,3.158767574005676,0.2061020618517962,0.005001028980425459,False

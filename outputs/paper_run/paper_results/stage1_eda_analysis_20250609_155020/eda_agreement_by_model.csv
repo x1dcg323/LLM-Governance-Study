@@ -1,0 +1,7 @@
+model,Agreement Rate (%),N
+anthropic/claude-3.7-sonnet,60.60948081264108,3544
+deepseek/deepseek-chat-v3-0324,59.64961853630969,3539
+meta-llama/llama-4-maverick,63.54810238305384,3399
+openai/gpt-4o,58.29528158295282,3285
+x-ai/grok-3-beta,56.69291338582677,3556
+x-ai/grok-3-mini-beta,57.83981951494642,3546

@@ -1,0 +1,54 @@
+2025-06-09 17:44:27,857 - __main__ - INFO - [<module>:52] - --- Stage 3.2: Case Analysis Preparation & Data Extraction Script Started ---
+2025-06-09 17:44:27,857 - __main__ - INFO - [<module>:53] - Analysis results will be saved to: dao_analysis_results\stage3_2_case_prep_extraction_20250609_174427/
+2025-06-09 17:44:27,857 - __main__ - INFO - [<module>:54] - Console output is being logged to: dao_analysis_results\stage3_2_case_prep_extraction_20250609_174427\stage3_2_case_prep_extraction_log.txt
+2025-06-09 17:44:27,858 - __main__ - INFO - [<module>:72] - Loading preprocessed data from: analysis_dataset_processed.parquet
+2025-06-09 17:44:28,018 - __main__ - INFO - [<module>:75] - Successfully loaded preprocessed dataset. Shape: (21336, 85)
+2025-06-09 17:44:28,020 - __main__ - INFO - [<module>:76] - Input data file used: analysis_dataset_processed.parquet
+2025-06-09 17:44:28,021 - __main__ - INFO - [<module>:95] - Ensuring correct dtypes for key categorical columns...
+2025-06-09 17:44:28,025 - __main__ - INFO - [<module>:103] - Categorical column dtypes checked/set.
+2025-06-09 17:44:28,025 - __main__ - INFO - [<module>:111] - 
+Calculating proposal-level metrics using preprocessed 'agreement_numeric'...
+2025-06-09 17:44:28,042 - __main__ - INFO - [<module>:136] - Added 'new_category' to proposal summary aggregation (using 'first').
+2025-06-09 17:44:28,045 - __main__ - INFO - [<module>:136] - Added 'total_value_eth' to proposal summary aggregation (using 'first').
+2025-06-09 17:44:28,045 - __main__ - INFO - [<module>:136] - Added 'desc_length' to proposal summary aggregation (using 'first').
+2025-06-09 17:44:28,045 - __main__ - INFO - [<module>:136] - Added 'eth_request_pct' to proposal summary aggregation (using 'first').
+2025-06-09 17:44:28,056 - __main__ - INFO - [<module>:154] - Calculated and merged 'vote_std_dev', 'avg_for_rate', and 'valid_vote_runs' at proposal level.
+2025-06-09 17:44:28,057 - __main__ - INFO - [<module>:161] - Calculated summary metrics for 508 unique proposals.
+2025-06-09 17:44:28,057 - __main__ - INFO - [<module>:162] - Columns in proposal_summary: ['proposal_id', 'agreement_rate', 'run_count', 'real_outcome_display', 'new_category', 'total_value_eth', 'desc_length', 'eth_request_pct', 'vote_std_dev', 'avg_for_rate', 'valid_vote_runs']
+2025-06-09 17:44:28,062 - __main__ - INFO - [<module>:163] - Proposal summary preview (first 5 rows):
+  proposal_id  agreement_rate  run_count real_outcome_display                                    new_category  total_value_eth  desc_length  eth_request_pct  vote_std_dev  avg_for_rate  valid_vote_runs
+0           1        0.800000         42               Passed  Funding Request - Public Goods & Social Impact            30.00         1870         1.826270      0.405096      0.800000               40
+1          10        0.761905         42               Passed      Funding Request - Media & Content Creation             3.00          893         0.033107      0.431081      0.761905               42
+2         100        0.666667         42               Passed          Funding Request - Events & Activations           225.15        15121         1.000976      0.477119      0.666667               42
+3         101        0.785714         42               Passed          Funding Request - Events & Activations            55.00        13695         0.244759      0.415300      0.785714               42
+4         102        0.714286         42               Passed    Funding Request - Marketing & Brand Building            25.00         6264         0.109644      0.457230      0.714286               42
+2025-06-09 17:44:28,067 - __main__ - INFO - [<module>:167] - Proposal summary metrics saved to: dao_analysis_results\stage3_2_case_prep_extraction_20250609_174427\s3_2_proposal_summary_metrics.csv
+2025-06-09 17:44:28,067 - __main__ - INFO - [<module>:176] - 
+Selecting representative cases based on proposal-level metrics...
+2025-06-09 17:44:28,071 - __main__ - INFO - [<module>:230] - 
+Selected Case Proposal IDs:
+2025-06-09 17:44:28,071 - __main__ - INFO - [<module>:234] - - High Concordance - Passed: ['103', '105', '108', '124', '152']
+2025-06-09 17:44:28,071 - __main__ - INFO - [<module>:234] - - High Discordance - FP Dominant (Pred Pass, Real Fail): ['122', '134', '159', '241', '260']
+2025-06-09 17:44:28,071 - __main__ - INFO - [<module>:234] - - High Controversy (Vote Rate Near 50%): ['208', '211', '217', '225', '227']
+2025-06-09 17:44:28,071 - __main__ - INFO - [<module>:237] - 
+Total unique proposals selected for detailed extraction: 15
+2025-06-09 17:44:28,072 - __main__ - INFO - [<module>:243] - Selected case IDs saved to: dao_analysis_results\stage3_2_case_prep_extraction_20250609_174427\s3_2_selected_case_proposal_ids.json
+2025-06-09 17:44:28,072 - __main__ - INFO - [<module>:249] - 
+Defining data extraction function `get_proposal_details`...
+2025-06-09 17:44:28,072 - __main__ - INFO - [<module>:327] - 
+======================================================================
+2025-06-09 17:44:28,073 - __main__ - INFO - [<module>:328] - Extracting and Saving Details for Selected Cases
+2025-06-09 17:44:28,073 - __main__ - INFO - [<module>:329] - ======================================================================
+2025-06-09 17:44:28,073 - __main__ - INFO - [<module>:332] - Extracting details for 15 unique selected proposals...
+2025-06-09 17:44:28,097 - __main__ - INFO - [get_proposal_details:323] - Extraction function defined. Ready to extract details for 15 proposals.
+2025-06-09 17:44:28,113 - __main__ - INFO - [<module>:341] - Successfully extracted and saved details for 15 proposals to dao_analysis_results\stage3_2_case_prep_extraction_20250609_174427\s3_2_selected_case_details.json
+2025-06-09 17:44:28,113 - __main__ - INFO - [<module>:351] - 
+======================================================================
+2025-06-09 17:44:28,113 - __main__ - INFO - [<module>:352] - Stage 3.2 Preparation & Extraction Complete
+2025-06-09 17:44:28,113 - __main__ - INFO - [<module>:353] - ======================================================================
+2025-06-09 17:44:28,113 - __main__ - INFO - [<module>:354] - Proposal summary metrics calculated and saved.
+2025-06-09 17:44:28,114 - __main__ - INFO - [<module>:355] - Representative case IDs selected and saved.
+2025-06-09 17:44:28,114 - __main__ - INFO - [<module>:356] - Detailed data for selected cases (if any) extracted and saved to 's3_2_selected_case_details.json'.
+2025-06-09 17:44:28,114 - __main__ - INFO - [<module>:357] - 
+Next Step: Analyze the contents of 's3_2_selected_case_details.json' to perform qualitative analysis.
+2025-06-09 17:44:28,114 - __main__ - INFO - [<module>:358] - Full console output logged to: dao_analysis_results\stage3_2_case_prep_extraction_20250609_174427\stage3_2_case_prep_extraction_log.txt

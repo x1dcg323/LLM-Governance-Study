@@ -1,0 +1,2 @@
+Test_Type,Factor,Statistic_Value,P_Value,Levene_P_Value_Homogeneity,Significant_Factor_KW
+Kruskal-Wallis,Model,42.54080284640921,4.577850129926598e-08,4.501050684264137e-08,True

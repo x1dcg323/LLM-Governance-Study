@@ -1,0 +1,5 @@
+Feature,Test,Statistic,p_value,Levene_p_value,Significant
+has_eth_transfer,T-test (eq_var=True),3.1585694764370538,0.0016801907597808754,0.40914506617446333,True
+has_weth_interaction,T-test (eq_var=True),0.7876215048812987,0.43128691427396315,0.477407821579954,False
+has_approve,T-test (eq_var=False),0.16457369752483794,0.8722205855588459,0.006456302558989974,False
+has_create_stream,T-test (eq_var=False),8.58777966634708,0.00036893065392379484,0.015802289205435024,True

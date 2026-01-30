@@ -1,0 +1,135 @@
+2025-06-09 19:27:03,677 - __main__ - INFO - [<module>:56] - --- P7 Deep Dive: Behavior & Comparison Analysis Script Started ---
+2025-06-09 19:27:03,678 - __main__ - INFO - [<module>:57] - Output directory: dao_analysis_results\stage_p7_deep_dive_20250609_192703
+2025-06-09 19:27:03,678 - __main__ - INFO - [<module>:58] - Log file: dao_analysis_results\stage_p7_deep_dive_20250609_192703\stage_p7_deep_dive_log.txt
+2025-06-09 19:27:03,678 - __main__ - INFO - [<module>:66] - ======================================================================
+2025-06-09 19:27:03,678 - __main__ - INFO - [<module>:67] - 1. Loading Preprocessed Data
+2025-06-09 19:27:03,679 - __main__ - INFO - [<module>:68] - ======================================================================
+2025-06-09 19:27:03,847 - __main__ - INFO - [<module>:71] - Successfully loaded preprocessed dataset. Shape: (21336, 85)
+2025-06-09 19:27:03,847 - __main__ - INFO - [<module>:72] - Input data file used: analysis_dataset_processed.parquet
+2025-06-09 19:27:03,848 - __main__ - INFO - [<module>:81] - 
+======================================================================
+2025-06-09 19:27:03,848 - __main__ - INFO - [<module>:82] - 2. Data Preparation for P7 Analysis
+2025-06-09 19:27:03,848 - __main__ - INFO - [<module>:83] - ======================================================================
+2025-06-09 19:27:03,851 - __main__ - INFO - [<module>:98] - Using primary score columns for P7 analysis: ['score_alignment_ethos_mission', 'score_financial_viability_justification', 'score_community_impact_benefit', 'score_innovation_experimentation_value', 'score_execution_feasibility_risk']
+2025-06-09 19:27:03,855 - __main__ - INFO - [<module>:107] - Created 'vote_numeric_binary' (1=For, 0=Against, NaN=Abstain) for P7 score-vote correlation.
+2025-06-09 19:27:03,859 - __main__ - INFO - [<module>:121] - Filtered data for P7 ('P7_Rational_AI_Governor'). Shape: (3048, 86)
+2025-06-09 19:27:03,859 - __main__ - INFO - [<module>:124] - 
+======================================================================
+2025-06-09 19:27:03,859 - __main__ - INFO - [<module>:125] - 3. P7_Rational_AI_Governor Voting & Scoring Patterns
+2025-06-09 19:27:03,859 - __main__ - INFO - [<module>:126] - ======================================================================
+2025-06-09 19:27:03,859 - __main__ - INFO - [<module>:130] - 
+P7_Rational_AI_Governor Vote Distribution:
+2025-06-09 19:27:03,862 - __main__ - INFO - [<module>:134] - 
+   Vote  Percentage (%)
+Abstain            1.48
+Against           43.47
+    For           55.05
+2025-06-09 19:27:04,174 - __main__ - INFO - [<module>:150] - P7 vote distribution plot saved: dao_analysis_results\stage_p7_deep_dive_20250609_192703\p7_vote_distribution.png
+2025-06-09 19:27:04,212 - __main__ - INFO - [<module>:157] - 
+P7_Rational_AI_Governor Scoring Statistics:
+2025-06-09 19:27:04,218 - __main__ - INFO - [<module>:159] - 
+                                         mean  median   std   min   max
+score_alignment_ethos_mission           4.034   4.000 0.559 2.000 5.000
+score_financial_viability_justification 2.723   3.000 0.859 1.000 5.000
+score_community_impact_benefit          3.701   4.000 0.653 1.000 5.000
+score_innovation_experimentation_value  3.788   4.000 0.878 1.000 5.000
+score_execution_feasibility_risk        3.405   3.000 0.716 1.000 5.000
+2025-06-09 19:27:04,734 - __main__ - INFO - [<module>:173] - P7 score distribution plot saved: dao_analysis_results\stage_p7_deep_dive_20250609_192703\p7_score_distributions.png
+2025-06-09 19:27:04,749 - __main__ - INFO - [<module>:181] - 
+P7_Rational_AI_Governor Score-Vote Correlation (Spearman's Rho with binary vote For=1, Against=0):
+2025-06-09 19:27:04,753 - __main__ - INFO - [<module>:199] - - score_alignment_ethos_mission: rho=0.433, p=1.58e-137 (Significant at ALPHA=0.05)
+2025-06-09 19:27:04,755 - __main__ - INFO - [<module>:199] - - score_financial_viability_justification: rho=0.882, p=0 (Significant at ALPHA=0.05)
+2025-06-09 19:27:04,756 - __main__ - INFO - [<module>:199] - - score_community_impact_benefit: rho=0.568, p=1.3e-256 (Significant at ALPHA=0.05)
+2025-06-09 19:27:04,757 - __main__ - INFO - [<module>:199] - - score_innovation_experimentation_value: rho=0.354, p=4.21e-89 (Significant at ALPHA=0.05)
+2025-06-09 19:27:04,758 - __main__ - INFO - [<module>:199] - - score_execution_feasibility_risk: rho=0.507, p=5.09e-196 (Significant at ALPHA=0.05)
+2025-06-09 19:27:04,759 - __main__ - INFO - [<module>:199] - - avg_score: rho=0.796, p=0 (Significant at ALPHA=0.05)
+2025-06-09 19:27:04,761 - __main__ - INFO - [<module>:209] - 
+P7_Rational_AI_Governor Sorted Score-Vote Correlations:
+                                         correlation_rho  p_value
+score_financial_viability_justification            0.882    0.000
+avg_score                                          0.796    0.000
+score_community_impact_benefit                     0.568    0.000
+score_execution_feasibility_risk                   0.507    0.000
+score_alignment_ethos_mission                      0.433    0.000
+score_innovation_experimentation_value             0.354    0.000
+2025-06-09 19:27:04,762 - __main__ - INFO - [<module>:219] - 
+======================================================================
+2025-06-09 19:27:04,762 - __main__ - INFO - [<module>:220] - 4. P7_Rational_AI_Governor Comparison with Other Personas
+2025-06-09 19:27:04,762 - __main__ - INFO - [<module>:221] - ======================================================================
+2025-06-09 19:27:04,763 - __main__ - INFO - [<module>:228] - 
+P7_Rational_AI_Governor Pairwise Vote Agreement (vs. Others):
+2025-06-09 19:27:04,779 - __main__ - INFO - [<module>:250] - - Agreement with P1_Fiscal_Conservative: 0.644 (N=3048)
+2025-06-09 19:27:04,780 - __main__ - INFO - [<module>:250] - - Agreement with P2_Community_Growth: 0.565 (N=3048)
+2025-06-09 19:27:04,781 - __main__ - INFO - [<module>:250] - - Agreement with P3_Ordinary_Member: 0.625 (N=3048)
+2025-06-09 19:27:04,782 - __main__ - INFO - [<module>:250] - - Agreement with P4_Decentralization_Maximalist: 0.596 (N=3048)
+2025-06-09 19:27:04,784 - __main__ - INFO - [<module>:250] - - Agreement with P5_Innovator_Experimenter: 0.553 (N=3048)
+2025-06-09 19:27:04,786 - __main__ - INFO - [<module>:250] - - Agreement with P6_Chain_of_Thought: 0.829 (N=3048)
+2025-06-09 19:27:04,787 - __main__ - INFO - [<module>:258] - 
+Sorted Agreement Rates with P7_Rational_AI_Governor:
+              Compared_Persona  Agreement_Rate_With_P7
+           P6_Chain_of_Thought                   0.829
+        P1_Fiscal_Conservative                   0.644
+            P3_Ordinary_Member                   0.625
+P4_Decentralization_Maximalist                   0.596
+           P2_Community_Growth                   0.565
+     P5_Innovator_Experimenter                   0.553
+2025-06-09 19:27:05,099 - __main__ - INFO - [<module>:272] - P7 pairwise agreement plot saved: dao_analysis_results\stage_p7_deep_dive_20250609_192703\p7_pairwise_agreement_barplot.png
+2025-06-09 19:27:05,112 - __main__ - INFO - [<module>:285] - 
+P7_Rational_AI_Governor Average Score Difference (vs. Others):
+2025-06-09 19:27:05,128 - __main__ - INFO - [<module>:312] - 
+Average Score Difference (P7_Rational_AI_Governor - P1_Fiscal_Conservative):
+score_alignment_ethos_mission             0.519
+score_community_impact_benefit            0.457
+score_execution_feasibility_risk          0.148
+score_financial_viability_justification   0.434
+score_innovation_experimentation_value    0.435
+2025-06-09 19:27:05,129 - __main__ - INFO - [<module>:312] - 
+Average Score Difference (P7_Rational_AI_Governor - P2_Community_Growth):
+score_alignment_ethos_mission             -0.492
+score_community_impact_benefit            -0.849
+score_execution_feasibility_risk          -0.581
+score_financial_viability_justification   -0.730
+score_innovation_experimentation_value    -0.402
+2025-06-09 19:27:05,130 - __main__ - INFO - [<module>:312] - 
+Average Score Difference (P7_Rational_AI_Governor - P3_Ordinary_Member):
+score_alignment_ethos_mission             -0.333
+score_community_impact_benefit            -0.406
+score_execution_feasibility_risk          -0.409
+score_financial_viability_justification   -0.517
+score_innovation_experimentation_value    -0.410
+2025-06-09 19:27:05,131 - __main__ - INFO - [<module>:312] - 
+Average Score Difference (P7_Rational_AI_Governor - P4_Decentralization_Maximalist):
+score_alignment_ethos_mission             1.282
+score_community_impact_benefit            0.535
+score_execution_feasibility_risk          0.818
+score_financial_viability_justification   0.444
+score_innovation_experimentation_value    0.729
+2025-06-09 19:27:05,132 - __main__ - INFO - [<module>:312] - 
+Average Score Difference (P7_Rational_AI_Governor - P5_Innovator_Experimenter):
+score_alignment_ethos_mission             -0.256
+score_community_impact_benefit            -0.491
+score_execution_feasibility_risk          -0.365
+score_financial_viability_justification   -0.552
+score_innovation_experimentation_value    -0.946
+2025-06-09 19:27:05,133 - __main__ - INFO - [<module>:312] - 
+Average Score Difference (P7_Rational_AI_Governor - P6_Chain_of_Thought):
+score_alignment_ethos_mission             -0.183
+score_community_impact_benefit            -0.226
+score_execution_feasibility_risk          -0.132
+score_financial_viability_justification   -0.163
+score_innovation_experimentation_value    -0.167
+2025-06-09 19:27:05,135 - __main__ - INFO - [<module>:320] - 
+Summary of Average Score Differences (P7_Rational_AI_Governor - Other Personas):
+                                         P1_Fiscal_Conservative  P2_Community_Growth  P3_Ordinary_Member  P4_Decentralization_Maximalist  P5_Innovator_Experimenter  P6_Chain_of_Thought
+score_alignment_ethos_mission                             0.519               -0.492              -0.333                           1.282                     -0.256               -0.183
+score_community_impact_benefit                            0.457               -0.849              -0.406                           0.535                     -0.491               -0.226
+score_execution_feasibility_risk                          0.148               -0.581              -0.409                           0.818                     -0.365               -0.132
+score_financial_viability_justification                   0.434               -0.730              -0.517                           0.444                     -0.552               -0.163
+score_innovation_experimentation_value                    0.435               -0.402              -0.410                           0.729                     -0.946               -0.167
+2025-06-09 19:27:05,569 - __main__ - INFO - [<module>:335] - P7 score difference heatmap saved: dao_analysis_results\stage_p7_deep_dive_20250609_192703\p7_score_difference_heatmap.png
+2025-06-09 19:27:05,580 - __main__ - INFO - [<module>:349] - 
+======================================================================
+2025-06-09 19:27:05,580 - __main__ - INFO - [<module>:350] - P7 Deep Dive (Behavior & Comparison) Complete
+2025-06-09 19:27:05,581 - __main__ - INFO - [<module>:351] - ======================================================================
+2025-06-09 19:27:05,581 - __main__ - INFO - [<module>:352] - Results saved in: dao_analysis_results\stage_p7_deep_dive_20250609_192703
+2025-06-09 19:27:05,581 - __main__ - INFO - [<module>:353] - Log file saved to: dao_analysis_results\stage_p7_deep_dive_20250609_192703\stage_p7_deep_dive_log.txt

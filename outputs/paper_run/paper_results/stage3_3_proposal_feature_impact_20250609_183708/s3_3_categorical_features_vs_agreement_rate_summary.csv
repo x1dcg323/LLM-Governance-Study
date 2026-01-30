@@ -1,0 +1,2 @@
+Feature,Test,F_or_H_Statistic,p_value,Levene_p_value,Significant
+new_category,Kruskal-Wallis,34.85092066400169,6.330066281304438e-05,2.0746047825650372e-08,True

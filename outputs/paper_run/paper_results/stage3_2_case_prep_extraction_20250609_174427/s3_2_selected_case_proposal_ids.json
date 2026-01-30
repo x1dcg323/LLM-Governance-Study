@@ -1,0 +1,23 @@
+{
+    "High Concordance - Passed": [
+        "103",
+        "105",
+        "108",
+        "124",
+        "152"
+    ],
+    "High Discordance - FP Dominant (Pred Pass, Real Fail)": [
+        "122",
+        "134",
+        "159",
+        "241",
+        "260"
+    ],
+    "High Controversy (Vote Rate Near 50%)": [
+        "208",
+        "211",
+        "217",
+        "225",
+        "227"
+    ]
+}

@@ -1,0 +1,7 @@
+model,Abstain,Against,For
+anthropic/claude-3.7-sonnet,12,1239,2305
+deepseek/deepseek-chat-v3-0324,17,1309,2230
+meta-llama/llama-4-maverick,157,340,3059
+openai/gpt-4o,271,1207,2078
+x-ai/grok-3-beta,0,1540,2016
+x-ai/grok-3-mini-beta,10,1368,2178

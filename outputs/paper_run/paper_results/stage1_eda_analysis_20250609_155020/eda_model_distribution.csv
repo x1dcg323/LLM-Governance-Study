@@ -1,0 +1,7 @@
+model,count
+anthropic/claude-3.7-sonnet,3556
+deepseek/deepseek-chat-v3-0324,3556
+meta-llama/llama-4-maverick,3556
+openai/gpt-4o,3556
+x-ai/grok-3-beta,3556
+x-ai/grok-3-mini-beta,3556

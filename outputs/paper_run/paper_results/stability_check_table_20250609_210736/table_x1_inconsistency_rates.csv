@@ -1,0 +1,8 @@
+Experiment,Model/Comparison,Total Unique Groups,Inconsistent Groups,Inconsistency Rate (%)
+"Exp 1 (Cross-Temp, Subset)",Deepseek/Deepseek-Chat-V3-0324,350,36,10.29
+"Exp 1 (Cross-Temp, Subset)",Meta-Llama/Llama-4-Maverick,350,25,7.14
+"Exp 1 (Cross-Temp, Subset)",Openai/Gpt-4O,350,63,18.0
+"Exp 2 (Cross-Temp, Full Set)",Grok-3-Mini-Beta,3556,319,8.97
+"Exp 3 (Run1 vs Run2, T=0.0)",Grok-3-Mini-Beta,700,41,5.86
+"Exp 3 (Run1 vs Run2, T=1.0)",Grok-3-Mini-Beta,700,44,6.29
+"Exp 3 (Run1 vs Run2, Overall)",Grok-3-Mini-Beta,1400,85,6.07

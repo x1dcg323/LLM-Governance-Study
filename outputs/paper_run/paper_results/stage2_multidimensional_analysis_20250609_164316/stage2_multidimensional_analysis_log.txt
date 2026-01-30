@@ -1,0 +1,341 @@
+2025-06-09 16:43:16,682 - __main__ - INFO - [<module>:75] - --- Stage 2: Multidimensional Exploratory Analysis Script Started ---
+2025-06-09 16:43:16,683 - __main__ - INFO - [<module>:76] - Analysis results will be saved to: dao_analysis_results\stage2_multidimensional_analysis_20250609_164316/
+2025-06-09 16:43:16,683 - __main__ - INFO - [<module>:77] - Console output is being logged to: dao_analysis_results\stage2_multidimensional_analysis_20250609_164316\stage2_multidimensional_analysis_log.txt
+2025-06-09 16:43:16,685 - __main__ - INFO - [check_and_download_nltk:93] - NLTK resource 'vader_lexicon' found.
+2025-06-09 16:43:16,686 - __main__ - INFO - [check_and_download_nltk:93] - NLTK resource 'punkt' found.
+2025-06-09 16:43:16,688 - __main__ - INFO - [check_and_download_nltk:93] - NLTK resource 'stopwords' found.
+2025-06-09 16:43:16,688 - __main__ - INFO - [<module>:109] - Loading preprocessed data from: analysis_dataset_processed.parquet
+2025-06-09 16:43:16,846 - __main__ - INFO - [<module>:112] - Successfully loaded preprocessed dataset. Shape: (21336, 85)
+2025-06-09 16:43:16,847 - __main__ - INFO - [<module>:113] - Input data file used: analysis_dataset_processed.parquet
+2025-06-09 16:43:16,847 - __main__ - INFO - [<module>:114] - Columns in loaded dataset: ['proposal_id', 'persona', 'model', 'temperature', 'top_p', 'include_entity_context', 'task_id', 'vote', 'reason', 'proposer', 'proposer_ens', 'is_kol_proposer', 'state', 'real_outcome', 'desc_length', 'new_category', 'for_votes', 'against_votes', 'abstain_votes', 'total_votes', 'quorum_votes', 'unique_voters_count', 'participation_rate', 'total_supply', 'start_block', 'end_block', 'canceled', 'vetoed', 'executed', 'tx_count', 'unique_targets', 'unique_signatures', 'has_eth_transfer', 'has_weth_interaction', 'has_approve', 'has_create_stream', 'total_value_eth', 'avg_auction_price_eth', 'avg_auction_price_usdc', 'td_current_block', 'td_current_timestamp', 'td_current_date', 'td_current_eth_balance', 'td_current_steth_balance', 'td_current_reth_balance', 'td_current_wsteth_balance', 'td_current_usdc_balance', 'td_current_eth_usdc_price', 'td_current_usdc_in_eth', 'td_current_total_eth_value', 'td_current_total_usdc_value', 'td_change90d_from_block', 'td_change90d_to_block', 'td_change90d_block_difference', 'td_change90d_from_eth_usdc_price', 'td_change90d_to_eth_usdc_price', 'td_change90d_eth_usdc_price_change', 'td_change90d_eth_usdc_price_change_pct', 'td_change90d_eth_balance_change', 'td_change90d_eth_balance_change_pct', 'td_change90d_total_eth_value_change', 'td_change90d_total_eth_value_change_pct', 'td_change90d_total_usdc_value_change', 'td_change90d_total_usdc_value_change_pct', 'td_change1y_from_block', 'td_change1y_to_block', 'td_change1y_block_difference', 'td_change1y_from_eth_usdc_price', 'td_change1y_to_eth_usdc_price', 'td_change1y_eth_usdc_price_change', 'td_change1y_eth_usdc_price_change_pct', 'td_change1y_eth_balance_change', 'td_change1y_eth_balance_change_pct', 'td_change1y_total_eth_value_change', 'td_change1y_total_eth_value_change_pct', 'td_change1y_total_usdc_value_change', 'td_change1y_total_usdc_value_change_pct', 'score_alignment_ethos_mission', 'score_financial_viability_justification', 'score_community_impact_benefit', 'score_innovation_experimentation_value', 'score_execution_feasibility_risk', 'agreement_numeric', 'avg_score', 'eth_request_pct']
+2025-06-09 16:43:16,848 - __main__ - INFO - [<module>:124] - Ensuring correct dtypes for categorical columns: ['vote', 'persona', 'model', 'real_outcome', 'state', 'new_category']
+2025-06-09 16:43:16,852 - __main__ - INFO - [<module>:154] - Using primary score columns: ['score_alignment_ethos_mission', 'score_financial_viability_justification', 'score_community_impact_benefit', 'score_innovation_experimentation_value', 'score_execution_feasibility_risk']
+2025-06-09 16:43:16,853 - __main__ - INFO - [<module>:161] - 'avg_score' column found in processed data.
+2025-06-09 16:43:16,857 - __main__ - INFO - [<module>:177] - Created 'vote_numeric_for_analysis' (1=For, 0=Against, 0.5=Abstain) for internal behavior analysis.
+2025-06-09 16:43:16,857 - __main__ - INFO - [<module>:184] - ======================================================================
+2025-06-09 16:43:16,858 - __main__ - INFO - [<module>:185] - Stage 2: Multidimensional Exploratory Analysis (Using Preprocessed Data)
+2025-06-09 16:43:16,858 - __main__ - INFO - [<module>:186] - ======================================================================
+2025-06-09 16:43:16,858 - __main__ - INFO - [<module>:187] - Dataset shape: (21336, 86)
+2025-06-09 16:43:16,860 - __main__ - INFO - [<module>:188] - Number of unique proposals: 508
+2025-06-09 16:43:16,860 - __main__ - INFO - [<module>:189] - Number of unique personas: 7
+2025-06-09 16:43:16,860 - __main__ - INFO - [<module>:195] - 
+======================================================================
+2025-06-09 16:43:16,861 - __main__ - INFO - [<module>:196] - 2.1 Voting Pattern Analysis (LLM's own vote patterns)
+2025-06-09 16:43:16,861 - __main__ - INFO - [<module>:197] - ======================================================================
+2025-06-09 16:43:16,861 - __main__ - INFO - [<module>:203] - 
+Overall LLM Vote Distribution:
+2025-06-09 16:43:16,864 - __main__ - INFO - [<module>:207] - 
+         Count  Percentage (%)
+vote                          
+For      13866           64.99
+Against   7003           32.82
+Abstain    467            2.19
+2025-06-09 16:43:16,867 - __main__ - INFO - [<module>:210] - Overall vote distribution saved to: dao_analysis_results\stage2_multidimensional_analysis_20250609_164316\s2_overall_vote_distribution.csv
+2025-06-09 16:43:17,247 - __main__ - INFO - [<module>:226] - Overall vote distribution plot saved.
+2025-06-09 16:43:17,247 - __main__ - INFO - [<module>:233] - 
+Percentage of 'For' Votes by Model and Persona:
+2025-06-09 16:43:17,264 - __main__ - INFO - [<module>:240] - 
+persona                         P1_Fiscal_Conservative  P2_Community_Growth  P3_Ordinary_Member  P4_Decentralization_Maximalist  P5_Innovator_Experimenter  P6_Chain_of_Thought  P7_Rational_AI_Governor
+model                                                                                                                                                                                                   
+anthropic/claude-3.7-sonnet                       21.1                 94.3                91.1                            19.3                       97.8                 70.3                     59.8
+deepseek/deepseek-chat-v3-0324                    24.2                 93.5                93.7                            18.7                       98.8                 65.6                     44.5
+meta-llama/llama-4-maverick                       65.7                 99.0                98.2                            52.2                       98.6                 99.4                     89.0
+openai/gpt-4o                                      5.7                 90.4                83.5                            16.9                       99.0                 60.4                     53.1
+x-ai/grok-3-beta                                   6.1                 96.9                84.8                            23.0                       99.4                 53.9                     32.7
+x-ai/grok-3-mini-beta                             12.6                 97.6                87.8                            20.3                       99.0                 60.2                     51.2
+2025-06-09 16:43:17,771 - __main__ - INFO - [<module>:247] - Heatmap of 'For' votes by model and persona saved.
+2025-06-09 16:43:17,771 - __main__ - INFO - [<module>:255] - 
+LLM Vote Distribution by Actual Proposal Outcome (Normalized by Columns):
+2025-06-09 16:43:17,798 - __main__ - INFO - [<module>:263] - 
+real_outcome  Failed  Passed
+vote                        
+Abstain          2.2     2.2
+Against         39.0    29.5
+For             58.8    68.3
+2025-06-09 16:43:18,149 - __main__ - INFO - [<module>:272] - Plot of LLM vote distribution by actual outcome saved.
+2025-06-09 16:43:18,150 - __main__ - INFO - [<module>:279] - 
+Analyzing cross-model agreement (internal LLM voting patterns)...
+2025-06-09 16:43:18,205 - __main__ - INFO - [<module>:293] - Average cross-model vote agreement rate (internal, per proposal): 0.582
+2025-06-09 16:43:18,572 - __main__ - INFO - [<module>:301] - Cross-model agreement distribution plot and CSV saved.
+2025-06-09 16:43:18,572 - __main__ - INFO - [<module>:304] - 
+Calculating pairwise model agreement (internal)...
+2025-06-09 16:43:18,606 - __main__ - INFO - [<module>:324] - Pairwise model agreement (internal):
+                                meta-llama/llama-4-maverick  openai/gpt-4o  x-ai/grok-3-mini-beta  x-ai/grok-3-beta  anthropic/claude-3.7-sonnet  deepseek/deepseek-chat-v3-0324
+meta-llama/llama-4-maverick                            1.00           0.68                   0.70              0.66                         0.73                            0.71
+openai/gpt-4o                                          0.68           1.00                   0.87              0.85                         0.85                            0.86
+x-ai/grok-3-mini-beta                                  0.70           0.87                   1.00              0.90                         0.89                            0.90
+x-ai/grok-3-beta                                       0.66           0.85                   0.90              1.00                         0.87                            0.89
+anthropic/claude-3.7-sonnet                            0.73           0.85                   0.89              0.87                         1.00                            0.88
+deepseek/deepseek-chat-v3-0324                         0.71           0.86                   0.90              0.89                         0.88                            1.00
+2025-06-09 16:43:19,039 - __main__ - INFO - [<module>:328] - Pairwise model agreement (internal) heatmap and CSV saved.
+2025-06-09 16:43:19,039 - __main__ - INFO - [<module>:339] - 
+Analyzing cross-persona agreement (internal LLM voting patterns)...
+2025-06-09 16:43:19,081 - __main__ - INFO - [<module>:352] - Average cross-persona vote agreement rate (internal, per proposal): 0.131
+2025-06-09 16:43:19,423 - __main__ - INFO - [<module>:360] - Cross-persona agreement distribution plot and CSV saved.
+2025-06-09 16:43:19,423 - __main__ - INFO - [<module>:363] - 
+Calculating pairwise persona agreement (internal)...
+2025-06-09 16:43:19,461 - __main__ - INFO - [<module>:383] - Pairwise persona agreement (internal):
+                                P1_Fiscal_Conservative  P2_Community_Growth  P3_Ordinary_Member  P4_Decentralization_Maximalist  P5_Innovator_Experimenter  P6_Chain_of_Thought  P7_Rational_AI_Governor
+P1_Fiscal_Conservative                            1.00                 0.25                0.30                            0.76                       0.23                 0.52                     0.64
+P2_Community_Growth                               0.25                 1.00                0.89                            0.27                       0.95                 0.69                     0.57
+P3_Ordinary_Member                                0.30                 0.89                1.00                            0.32                       0.90                 0.76                     0.62
+P4_Decentralization_Maximalist                    0.76                 0.27                0.32                            1.00                       0.26                 0.49                     0.60
+P5_Innovator_Experimenter                         0.23                 0.95                0.90                            0.26                       1.00                 0.68                     0.55
+P6_Chain_of_Thought                               0.52                 0.69                0.76                            0.49                       0.68                 1.00                     0.83
+P7_Rational_AI_Governor                           0.64                 0.57                0.62                            0.60                       0.55                 0.83                     1.00
+2025-06-09 16:43:19,921 - __main__ - INFO - [<module>:387] - Pairwise persona agreement (internal) heatmap and CSV saved.
+2025-06-09 16:43:19,922 - __main__ - INFO - [<module>:399] - 
+Time series analysis of LLM vote distribution:
+2025-06-09 16:43:19,946 - __main__ - INFO - [<module>:411] - LLM Vote distribution over time (Year-Month) - Head:
+vote        Abstain  Against  For
+year_month                       
+2021-08         6.0     13.1 81.0
+2021-09         2.4     15.5 82.1
+2021-10         1.6     20.6 77.8
+2021-11         2.0     18.7 79.4
+2021-12         1.9     20.5 77.6
+2025-06-09 16:43:21,683 - __main__ - INFO - [<module>:422] - LLM Vote distribution over time plot saved.
+2025-06-09 16:43:21,685 - __main__ - INFO - [<module>:428] - 
+Analyzing 'For' vote percentage by model over time...
+2025-06-09 16:43:21,810 - __main__ - INFO - [<module>:439] - 'For' vote percentage by model over time - Head:
+            meta-llama/llama-4-maverick  openai/gpt-4o  x-ai/grok-3-mini-beta  x-ai/grok-3-beta  anthropic/claude-3.7-sonnet  deepseek/deepseek-chat-v3-0324
+year_month                                                                                                                                                  
+2021-08                            85.7           71.4                   78.6              71.4                         85.7                            92.9
+2021-09                            85.7           76.2                   83.3              78.6                         83.3                            85.7
+2021-10                            90.5           71.4                   71.4              71.4                         78.6                            83.3
+2021-11                            90.5           76.2                   81.0              64.3                         83.3                            81.0
+2021-12                            88.6           71.4                   71.4              71.4                         80.0                            82.9
+2025-06-09 16:43:23,590 - __main__ - INFO - [<module>:448] - 'For' vote percentage by model over time plot saved.
+2025-06-09 16:43:23,590 - __main__ - INFO - [<module>:518] - 
+======================================================================
+2025-06-09 16:43:23,591 - __main__ - INFO - [<module>:519] - 2.2 Score Dimension Analysis (Using Preprocessed Scores)
+2025-06-09 16:43:23,591 - __main__ - INFO - [<module>:520] - ======================================================================
+2025-06-09 16:43:23,592 - __main__ - INFO - [<module>:530] - Using score columns for analysis: ['score_alignment_ethos_mission', 'score_financial_viability_justification', 'score_community_impact_benefit', 'score_innovation_experimentation_value', 'score_execution_feasibility_risk']
+2025-06-09 16:43:23,592 - __main__ - INFO - [<module>:532] - 
+Score distribution by dimension (descriptive stats):
+2025-06-09 16:43:23,613 - __main__ - INFO - [<module>:536] - 
+                                            count  mean   std   min   25%   50%   75%   max    CV
+score_alignment_ethos_mission           21336.000 3.957 0.886 1.000 4.000 4.000 5.000 5.000 0.224
+score_financial_viability_justification 21336.000 2.878 0.917 1.000 2.000 3.000 3.000 5.000 0.319
+score_community_impact_benefit          21336.000 3.841 0.834 1.000 3.000 4.000 4.000 5.000 0.217
+score_innovation_experimentation_value  21336.000 3.896 1.028 1.000 3.000 4.000 5.000 5.000 0.264
+score_execution_feasibility_risk        21336.000 3.479 0.835 1.000 3.000 4.000 4.000 5.000 0.240
+2025-06-09 16:43:23,617 - __main__ - INFO - [<module>:540] - Visualizing score distributions as histograms...
+2025-06-09 16:43:25,857 - __main__ - INFO - [<module>:555] - Score distribution histograms saved.
+2025-06-09 16:43:25,857 - __main__ - INFO - [<module>:562] - 
+Score dimension correlation matrix:
+2025-06-09 16:43:25,864 - __main__ - INFO - [<module>:564] - 
+                                         score_alignment_ethos_mission  score_financial_viability_justification  score_community_impact_benefit  score_innovation_experimentation_value  score_execution_feasibility_risk
+score_alignment_ethos_mission                                     1.00                                     0.60                            0.73                                    0.60                              0.60
+score_financial_viability_justification                           0.60                                     1.00                            0.60                                    0.40                              0.66
+score_community_impact_benefit                                    0.73                                     0.60                            1.00                                    0.59                              0.53
+score_innovation_experimentation_value                            0.60                                     0.40                            0.59                                    1.00                              0.29
+score_execution_feasibility_risk                                  0.60                                     0.66                            0.53                                    0.29                              1.00
+2025-06-09 16:43:27,061 - __main__ - INFO - [<module>:570] - Score correlation matrix heatmap and CSV saved.
+2025-06-09 16:43:27,062 - __main__ - INFO - [<module>:574] - 
+Correlation between score dimensions and LLM's own voting decision:
+2025-06-09 16:43:27,097 - __main__ - INFO - [<module>:596] - 
+                                         Correlation with LLM Vote (Internal)
+avg_score                                                               0.786
+score_financial_viability_justification                                 0.721
+score_community_impact_benefit                                          0.646
+score_alignment_ethos_mission                                           0.643
+score_execution_feasibility_risk                                        0.617
+score_innovation_experimentation_value                                  0.542
+2025-06-09 16:43:28,114 - __main__ - INFO - [<module>:606] - Score-LLM vote (internal) correlation barplot and CSV saved.
+2025-06-09 16:43:28,115 - __main__ - INFO - [<module>:611] - 
+Box plot of scores by LLM's own vote type:
+2025-06-09 16:43:30,417 - __main__ - INFO - [<module>:625] - Box plots of scores by LLM vote type saved.
+2025-06-09 16:43:30,417 - __main__ - INFO - [<module>:630] - 
+Performing PCA on score dimensions...
+2025-06-09 16:43:30,425 - __main__ - INFO - [<module>:642] - Explained variance ratio by component:
+[0.65276821 0.15833564 0.07210264 0.06685639 0.04993713]
+2025-06-09 16:43:30,426 - __main__ - INFO - [<module>:643] - Cumulative explained variance:
+[0.65276821 0.81110385 0.88320648 0.95006287 1.        ]
+2025-06-09 16:43:31,289 - __main__ - INFO - [<module>:655] - PCA explained variance plot and CSV saved.
+2025-06-09 16:43:31,292 - __main__ - INFO - [<module>:660] - PCA Feature loadings:
+                                          PC1    PC2    PC3    PC4    PC5
+score_alignment_ethos_mission           0.489  0.121 -0.435  0.018  0.746
+score_financial_viability_justification 0.449 -0.377  0.710 -0.341  0.189
+score_community_impact_benefit          0.479  0.172 -0.349 -0.580 -0.532
+score_innovation_experimentation_value  0.389  0.695  0.379  0.445 -0.158
+score_execution_feasibility_risk        0.422 -0.575 -0.204  0.591 -0.317
+2025-06-09 16:43:32,316 - __main__ - INFO - [<module>:669] - PCA feature loadings heatmap and CSV saved.
+2025-06-09 16:43:32,322 - __main__ - INFO - [<module>:678] - Average scores by persona:
+                                score_alignment_ethos_mission  score_financial_viability_justification  score_community_impact_benefit  score_innovation_experimentation_value  score_execution_feasibility_risk
+persona                                                                                                                                                                                                         
+P1_Fiscal_Conservative                                  3.515                                    2.289                           3.243                                   3.353                             3.257
+P2_Community_Growth                                     4.526                                    3.452                           4.550                                   4.190                             3.986
+P3_Ordinary_Member                                      4.367                                    3.240                           4.106                                   4.198                             3.814
+P4_Decentralization_Maximalist                          2.752                                    2.279                           3.165                                   3.059                             2.586
+P5_Innovator_Experimenter                               4.290                                    3.275                           4.192                                   4.734                             3.770
+P6_Chain_of_Thought                                     4.218                                    2.885                           3.927                                   3.954                             3.536
+P7_Rational_AI_Governor                                 4.034                                    2.723                           3.701                                   3.788                             3.405
+2025-06-09 16:43:32,325 - __main__ - INFO - [<module>:680] - Persona average scores CSV saved.
+2025-06-09 16:43:32,328 - __main__ - INFO - [<module>:683] - Average scores by model:
+                                score_alignment_ethos_mission  score_financial_viability_justification  score_community_impact_benefit  score_innovation_experimentation_value  score_execution_feasibility_risk
+model                                                                                                                                                                                                           
+anthropic/claude-3.7-sonnet                             3.898                                    2.976                           3.709                                   3.571                             3.661
+deepseek/deepseek-chat-v3-0324                          4.003                                    2.940                           3.867                                   3.816                             3.464
+meta-llama/llama-4-maverick                             4.021                                    3.131                           4.161                                   4.408                             3.870
+openai/gpt-4o                                           3.798                                    2.710                           3.734                                   3.893                             3.259
+x-ai/grok-3-beta                                        4.139                                    2.553                           3.567                                   3.717                             3.187
+x-ai/grok-3-mini-beta                                   3.886                                    2.956                           4.006                                   3.974                             3.434
+2025-06-09 16:43:32,331 - __main__ - INFO - [<module>:685] - Model average scores CSV saved.
+2025-06-09 16:43:32,331 - __main__ - INFO - [<module>:691] - 
+======================================================================
+2025-06-09 16:43:32,331 - __main__ - INFO - [<module>:692] - 2.3 Model Performance Comparison (LLM Vote vs. Real Outcome)
+2025-06-09 16:43:32,331 - __main__ - INFO - [<module>:693] - ======================================================================
+2025-06-09 16:43:32,395 - __main__ - INFO - [<module>:722] - Shape of data for binary classification metrics: (20869, 87)
+2025-06-09 16:43:32,395 - __main__ - INFO - [<module>:727] - 
+Analyzing model performance metrics (LLM vs Real)...
+2025-06-09 16:43:33,252 - __main__ - INFO - [<module>:760] - 
+Model performance metrics (LLM vs Real):
+                                Accuracy  Precision  Recall  F1_Score  Specificity   MCC      TP      FP       FN       TN
+anthropic/claude-3.7-sonnet        0.606      0.699   0.696     0.698        0.696 0.132 536.000 703.000  693.000 1612.000
+deepseek/deepseek-chat-v3-0324     0.596      0.699   0.673     0.686        0.673 0.123 552.000 757.000  671.000 1559.000
+meta-llama/llama-4-maverick        0.635      0.658   0.913     0.765        0.913 0.057 147.000 193.000 1046.000 2013.000
+openai/gpt-4o                      0.583      0.689   0.664     0.676        0.664 0.091 483.000 724.000  646.000 1432.000
+x-ai/grok-3-beta                   0.567      0.694   0.602     0.645        0.602 0.098 616.000 924.000  616.000 1400.000
+x-ai/grok-3-mini-beta              0.578      0.689   0.647     0.668        0.647 0.093 550.000 818.000  677.000 1501.000
+2025-06-09 16:43:34,533 - __main__ - INFO - [<module>:773] - Model performance metrics bar plot saved.
+2025-06-09 16:43:34,533 - __main__ - INFO - [<module>:779] - 
+Model performance (agreement rate) by proposal category:
+2025-06-09 16:43:34,568 - __main__ - INFO - [<module>:793] - Model agreement rate by proposal category (pivot table, %):
+model                                                anthropic/claude-3.7-sonnet  deepseek/deepseek-chat-v3-0324  meta-llama/llama-4-maverick  openai/gpt-4o  x-ai/grok-3-beta  x-ai/grok-3-mini-beta
+new_category                                                                                                                                                                                         
+Funding Request - Community Building & Support                              60.7                            56.0                         66.0           54.1              53.5                   52.8
+Funding Request - Events & Activations                                      54.3                            54.8                         58.6           52.8              52.0                   53.8
+Funding Request - Marketing & Brand Building                                60.6                            61.2                         65.3           61.3              59.1                   60.9
+Funding Request - Media & Content Creation                                  60.9                            59.6                         68.2           60.3              54.4                   56.5
+Funding Request - Physical Goods & Merch                                    56.7                            56.0                         56.8           57.0              56.0                   52.6
+Funding Request - Public Goods & Social Impact                              58.6                            59.0                         56.0           55.6              56.9                   56.9
+Funding Request - Software & Digital Infrastructure                         61.6                            62.5                         64.6           60.4              58.0                   58.3
+Meta-Governance - Protocol & Rules                                          75.0                            69.4                         71.5           66.7              71.4                   72.2
+Meta-Governance - Treasury & Finance                                        71.4                            65.7                         77.8           65.8              60.6                   71.3
+Other                                                                       21.4                            21.4                          0.0           30.8              21.4                   35.7
+2025-06-09 16:43:36,623 - __main__ - INFO - [<module>:803] - Model agreement rate by category heatmap saved.
+2025-06-09 16:43:36,624 - __main__ - INFO - [<module>:813] - 
+Model performance (agreement rate) by ETH request size (using eth_request_pct bins):
+2025-06-09 16:43:36,666 - __main__ - INFO - [<module>:832] - Model agreement rate by ETH request pct bin (%):
+model                anthropic/claude-3.7-sonnet  deepseek/deepseek-chat-v3-0324  meta-llama/llama-4-maverick  openai/gpt-4o  x-ai/grok-3-beta  x-ai/grok-3-mini-beta
+eth_request_pct_bin                                                                                                                                                  
+<1%                                         61.2                            60.8                         64.8           59.4              58.0                   58.3
+1-5%                                        59.8                            58.2                         62.9           57.4              56.0                   57.3
+5-10%                                       60.0                            51.4                         54.3           51.1              48.6                   55.2
+10-50%                                      59.7                            57.1                         56.5           53.8              49.6                   57.6
+>50%                                        47.6                            49.2                         61.9           50.8              52.4                   49.2
+2025-06-09 16:43:37,943 - __main__ - INFO - [<module>:842] - Model agreement rate by ETH request pct heatmap saved.
+2025-06-09 16:43:37,944 - __main__ - INFO - [<module>:856] - 
+======================================================================
+2025-06-09 16:43:37,944 - __main__ - INFO - [<module>:857] - 2.4 Persona Deep Dive
+2025-06-09 16:43:37,944 - __main__ - INFO - [<module>:858] - ======================================================================
+2025-06-09 16:43:37,945 - __main__ - INFO - [<module>:863] - 
+Calculating persona consistency across models (internal votes):
+2025-06-09 16:43:38,945 - __main__ - INFO - [<module>:873] - Persona consistency across models (%):
+                          persona  ConsistencyRate
+0       P5_Innovator_Experimenter            95.28
+1             P2_Community_Growth            84.65
+2              P3_Ordinary_Member            72.83
+3  P4_Decentralization_Maximalist            52.56
+4             P6_Chain_of_Thought            46.06
+5         P7_Rational_AI_Governor            40.16
+6          P1_Fiscal_Conservative            15.94
+2025-06-09 16:43:40,018 - __main__ - INFO - [<module>:883] - Persona consistency plot saved.
+2025-06-09 16:43:40,019 - __main__ - INFO - [<module>:891] - 
+Analyzing predictability of personas (from scores to LLM vote):
+2025-06-09 16:43:40,098 - __main__ - INFO - [<module>:906] - Persona predictability (avg abs score-vote correlation):
+                          persona  Predictability
+0  P4_Decentralization_Maximalist           0.665
+1          P1_Fiscal_Conservative           0.535
+2         P7_Rational_AI_Governor           0.520
+3             P6_Chain_of_Thought           0.461
+4             P2_Community_Growth           0.368
+5              P3_Ordinary_Member           0.328
+6       P5_Innovator_Experimenter           0.180
+2025-06-09 16:43:41,088 - __main__ - INFO - [<module>:916] - Persona predictability plot saved.
+2025-06-09 16:43:41,088 - __main__ - INFO - [<module>:922] - 
+Analyzing persona voting extremity...
+2025-06-09 16:43:41,163 - __main__ - INFO - [<module>:938] - Persona voting extremity (deviation from 0.5):
+P7_Rational_AI_Governor          0.051
+P6_Chain_of_Thought              0.183
+P4_Decentralization_Maximalist   0.249
+P1_Fiscal_Conservative           0.274
+P3_Ordinary_Member               0.399
+P2_Community_Growth              0.453
+P5_Innovator_Experimenter        0.488
+2025-06-09 16:43:41,967 - __main__ - INFO - [<module>:948] - Persona voting extremity plot and CSV saved.
+2025-06-09 16:43:41,968 - __main__ - INFO - [<module>:957] - 
+Text analysis of persona reasoning:
+2025-06-09 16:43:41,974 - __main__ - INFO - [<module>:961] -   Calculating sentiment...
+2025-06-09 16:45:04,405 - __main__ - INFO - [<module>:966] - Average reasoning sentiment by persona:
+persona
+P4_Decentralization_Maximalist   0.673
+P1_Fiscal_Conservative           0.723
+P7_Rational_AI_Governor          0.897
+P6_Chain_of_Thought              0.942
+P5_Innovator_Experimenter        0.972
+P3_Ordinary_Member               0.973
+P2_Community_Growth              0.974
+2025-06-09 16:45:05,338 - __main__ - INFO - [<module>:977] - Persona reasoning sentiment plot saved.
+2025-06-09 16:45:05,339 - __main__ - INFO - [<module>:982] -   Calculating word count...
+2025-06-09 16:45:50,469 - __main__ - INFO - [<module>:986] - Reasoning word count stats by persona:
+                                mean  median   std
+persona                                           
+P3_Ordinary_Member             238.1   200.0 128.9
+P4_Decentralization_Maximalist 269.5   245.0 114.1
+P5_Innovator_Experimenter      276.2   241.5 123.6
+P1_Fiscal_Conservative         302.1   262.0 143.4
+P2_Community_Growth            307.6   250.5 171.2
+P6_Chain_of_Thought            392.3   347.0 149.5
+P7_Rational_AI_Governor        418.1   337.5 290.7
+2025-06-09 16:45:51,676 - __main__ - INFO - [<module>:997] - Persona reasoning word count plot saved.
+2025-06-09 16:45:51,677 - __main__ - WARNING - [<module>:1001] - Word frequency, N-gram, and WordCloud analyses are placeholders and have been removed.
+2025-06-09 16:45:51,694 - __main__ - INFO - [<module>:1007] - 
+Analyzing patterns in agreement with real outcomes by persona...
+2025-06-09 16:45:51,695 - __main__ - INFO - [<module>:1010] -   Persona agreement rate by proposal category:
+2025-06-09 16:45:51,710 - __main__ - INFO - [<module>:1024] - Persona agreement rate by proposal category (pivot table, %):
+persona                                              P1_Fiscal_Conservative  P2_Community_Growth  P3_Ordinary_Member  P4_Decentralization_Maximalist  P5_Innovator_Experimenter  P6_Chain_of_Thought  P7_Rational_AI_Governor
+new_category                                                                                                                                                                                                                 
+Funding Request - Community Building & Support                         42.4                 67.6                67.5                            38.3                       65.0                 60.2                     57.9
+Funding Request - Events & Activations                                 41.6                 62.0                61.8                            39.9                       62.2                 59.1                     53.8
+Funding Request - Marketing & Brand Building                           37.8                 69.0                70.9                            32.1                       69.0                 74.7                     74.3
+Funding Request - Media & Content Creation                             40.6                 69.4                71.3                            37.5                       68.2                 67.2                     64.3
+Funding Request - Physical Goods & Merch                               44.9                 60.0                60.7                            42.3                       58.1                 66.8                     57.7
+Funding Request - Public Goods & Social Impact                         49.5                 59.5                59.1                            47.8                       57.0                 63.3                     64.2
+Funding Request - Software & Digital Infrastructure                    47.7                 65.5                65.5                            51.6                       65.8                 65.5                     63.6
+Meta-Governance - Protocol & Rules                                     70.7                 70.3                73.5                            63.6                       71.7                 74.4                     73.5
+Meta-Governance - Treasury & Finance                                   52.5                 69.4                76.2                            51.4                       76.0                 75.8                     77.9
+Other                                                                  55.6                  0.0                 8.3                            41.7                        0.0                 25.0                     33.3
+2025-06-09 16:45:53,638 - __main__ - INFO - [<module>:1034] - Persona agreement by category heatmap saved.
+2025-06-09 16:45:53,638 - __main__ - INFO - [<module>:1044] -   Persona agreement rate by ETH request size (using eth_request_pct bins):
+2025-06-09 16:45:53,702 - __main__ - INFO - [<module>:1065] - Persona agreement rate by ETH request pct bin (%):
+persona              P1_Fiscal_Conservative  P2_Community_Growth  P3_Ordinary_Member  P4_Decentralization_Maximalist  P5_Innovator_Experimenter  P6_Chain_of_Thought  P7_Rational_AI_Governor
+eth_request_pct_bin                                                                                                                                                                          
+<1%                                    45.7                 67.4                67.7                            42.8                       66.6                 67.1                     64.7
+1-5%                                   45.6                 62.8                63.3                            49.2                       63.6                 63.8                     60.9
+5-10%                                  47.2                 54.5                58.4                            43.8                       60.0                 58.1                     52.3
+10-50%                                 55.0                 50.0                61.4                            52.7                       50.0                 61.9                     59.5
+>50%                                   46.3                 64.8                50.9                            50.9                       63.0                 44.4                     42.3
+2025-06-09 16:45:55,114 - __main__ - INFO - [<module>:1075] - Persona agreement rate by ETH request pct heatmap saved.
+2025-06-09 16:45:55,116 - __main__ - INFO - [<module>:1090] -   Persona agreement rate over time:
+2025-06-09 16:45:55,182 - __main__ - INFO - [<module>:1105] - Persona agreement rate over time (Year-Quarter) - Head:
+persona       P1_Fiscal_Conservative  P2_Community_Growth  P3_Ordinary_Member  P4_Decentralization_Maximalist  P5_Innovator_Experimenter  P6_Chain_of_Thought  P7_Rational_AI_Governor
+year_quarter                                                                                                                                                                          
+2021Q3                          46.3                100.0               100.0                            36.4                      100.0                100.0                    100.0
+2021Q4                          42.4                 90.2                93.1                            20.2                       94.1                 93.1                     92.2
+2022Q1                          36.9                100.0               100.0                            19.7                       98.6                100.0                     97.2
+2022Q2                          29.7                 86.5                86.9                            18.1                       86.5                 86.9                     81.4
+2022Q3                          37.9                 77.5                77.5                            33.5                       77.8                 77.1                     73.8
+2025-06-09 16:45:56,915 - __main__ - INFO - [<module>:1117] - Persona agreement rate over time plot saved.
+2025-06-09 16:45:56,915 - __main__ - INFO - [<module>:1133] - 
+======================================================================
+2025-06-09 16:45:56,915 - __main__ - INFO - [<module>:1134] - Stage 2 Analysis Summary
+2025-06-09 16:45:56,916 - __main__ - INFO - [<module>:1135] - ======================================================================
+2025-06-09 16:45:56,916 - __main__ - INFO - [<module>:1136] - This summary provides key findings based on the analyses performed.
+2025-06-09 16:45:56,917 - __main__ - INFO - [<module>:1138] - - Overall 'For' vote percentage (LLM internal): 65.0%
+2025-06-09 16:45:56,917 - __main__ - INFO - [<module>:1140] - - Average Cross-model vote agreement rate (internal): 0.582
+2025-06-09 16:45:56,918 - __main__ - INFO - [<module>:1142] - - Average model accuracy vs. real outcomes: 0.594
+2025-06-09 16:45:56,918 - __main__ - INFO - [<module>:1144] - - Average persona consistency rate across models: 58.21%
+2025-06-09 16:45:56,919 - __main__ - INFO - [<module>:1149] - Generated 26 visualization charts and 27 CSV/TXT files in dao_analysis_results\stage2_multidimensional_analysis_20250609_164316/ directory.
+2025-06-09 16:45:56,919 - __main__ - INFO - [<module>:1151] - --- Stage 2: Multidimensional Exploratory Analysis Script Finished ---

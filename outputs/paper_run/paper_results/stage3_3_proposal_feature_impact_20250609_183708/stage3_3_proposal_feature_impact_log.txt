@@ -1,0 +1,127 @@
+2025-06-09 18:37:08,880 - __main__ - INFO - [<module>:77] - --- Stage 3.3: Proposal Feature Impact Analysis Script Started ---
+2025-06-09 18:37:08,880 - __main__ - INFO - [<module>:78] - Output directory: dao_analysis_results\stage3_3_proposal_feature_impact_20250609_183708
+2025-06-09 18:37:08,880 - __main__ - INFO - [<module>:79] - Log file: dao_analysis_results\stage3_3_proposal_feature_impact_20250609_183708\stage3_3_proposal_feature_impact_log.txt
+2025-06-09 18:37:08,880 - __main__ - INFO - [<module>:80] - Input proposal summary data path: s3_2_proposal_summary_metrics.csv
+2025-06-09 18:37:08,880 - __main__ - INFO - [<module>:81] - Input full dataset for boolean features: analysis_dataset_processed.parquet
+2025-06-09 18:37:08,881 - __main__ - INFO - [<module>:87] - ======================================================================
+2025-06-09 18:37:08,881 - __main__ - INFO - [<module>:88] - 1. Loading Proposal Summary Data
+2025-06-09 18:37:08,881 - __main__ - INFO - [<module>:89] - ======================================================================
+2025-06-09 18:37:08,887 - __main__ - INFO - [<module>:92] - Successfully loaded proposal summary data. Shape: (508, 10)
+2025-06-09 18:37:08,887 - __main__ - INFO - [<module>:93] - Columns available in proposal_summary_df: ['proposal_id', 'agreement_rate', 'run_count', 'real_outcome_display', 'new_category', 'total_value_eth', 'desc_length', 'vote_std_dev', 'avg_for_rate', 'valid_vote_runs']
+2025-06-09 18:37:08,887 - __main__ - INFO - [<module>:102] - 
+======================================================================
+2025-06-09 18:37:08,887 - __main__ - INFO - [<module>:103] - 2. Feature Preparation
+2025-06-09 18:37:08,887 - __main__ - INFO - [<module>:104] - ======================================================================
+2025-06-09 18:37:08,897 - __main__ - INFO - [<module>:114] - Shape after dropping rows with NaN target variable 'agreement_rate': (508, 10) (dropped 0 rows).
+2025-06-09 18:37:08,901 - __main__ - INFO - [<module>:138] - Note: Numerical feature 'run_count' is all NaN or has no variance. Skipping.
+2025-06-09 18:37:08,902 - __main__ - INFO - [<module>:139] - Identified numerical features from summary: ['total_value_eth', 'desc_length', 'vote_std_dev', 'avg_for_rate']
+2025-06-09 18:37:08,902 - __main__ - INFO - [<module>:144] - Attempting to merge boolean features: ['has_eth_transfer', 'has_weth_interaction', 'has_approve', 'has_create_stream']
+2025-06-09 18:37:09,140 - __main__ - INFO - [<module>:147] - Loaded full dataset for boolean features. Shape: (21336, 85)
+2025-06-09 18:37:09,147 - __main__ - INFO - [<module>:161] - Shape after merging boolean features: (508, 14)
+2025-06-09 18:37:09,148 - __main__ - INFO - [<module>:177] - Successfully merged and processed boolean features: ['has_eth_transfer', 'has_weth_interaction', 'has_approve', 'has_create_stream']
+2025-06-09 18:37:09,148 - __main__ - INFO - [<module>:184] - 
+Final Features for Analysis:
+2025-06-09 18:37:09,148 - __main__ - INFO - [<module>:185] - - Target Variable: agreement_rate
+2025-06-09 18:37:09,148 - __main__ - INFO - [<module>:186] - - Categorical Features: ['new_category']
+2025-06-09 18:37:09,149 - __main__ - INFO - [<module>:187] - - Numerical Features: ['total_value_eth', 'desc_length', 'vote_std_dev', 'avg_for_rate']
+2025-06-09 18:37:09,149 - __main__ - INFO - [<module>:188] - - Boolean Features: ['has_eth_transfer', 'has_weth_interaction', 'has_approve', 'has_create_stream']
+2025-06-09 18:37:09,149 - __main__ - INFO - [<module>:191] - 
+----------------------------------------------------------------------
+2025-06-09 18:37:09,149 - __main__ - INFO - [<module>:192] - 3.1 Categorical Feature Analysis vs. Agreement Rate
+2025-06-09 18:37:09,149 - __main__ - INFO - [<module>:193] - ----------------------------------------------------------------------
+2025-06-09 18:37:09,149 - __main__ - INFO - [<module>:199] - 
+Analyzing 'new_category' vs. 'agreement_rate'...
+2025-06-09 18:37:09,158 - __main__ - INFO - [<module>:211] - Group Statistics for 'new_category' (Mean, Count, Std of agreement_rate):
+                                                     mean  count   std
+new_category                                                          
+Meta-Governance - Protocol & Rules                  0.712     36 0.341
+Meta-Governance - Treasury & Finance                0.683     25 0.271
+Funding Request - Marketing & Brand Building        0.614     29 0.157
+Funding Request - Software & Digital Infrastructure 0.610    111 0.275
+Funding Request - Media & Content Creation          0.599     77 0.182
+Funding Request - Community Building & Support      0.573     43 0.187
+Funding Request - Public Goods & Social Impact      0.572     54 0.178
+Funding Request - Physical Goods & Merch            0.558     36 0.156
+Funding Request - Events & Activations              0.544     95 0.151
+Other                                               0.220      2 0.310
+2025-06-09 18:37:09,165 - __main__ - INFO - [<module>:221] -   Levene test for 'new_category': p-value = 2.07e-08
+2025-06-09 18:37:09,165 - __main__ - WARNING - [<module>:229] -   Variances for 'new_category' are not equal (Levene p < 0.05). Performing Kruskal-Wallis test.
+2025-06-09 18:37:09,166 - __main__ - INFO - [<module>:231] -   Kruskal-Wallis Test for 'new_category': H-statistic = 34.851, p-value = 6.33e-05
+2025-06-09 18:37:09,766 - __main__ - INFO - [<module>:254] - Box plot saved: dao_analysis_results\stage3_3_proposal_feature_impact_20250609_183708\s3_3_boxplot_new_category_vs_agreement_rate.png
+2025-06-09 18:37:09,806 - __main__ - INFO - [<module>:259] - 
+Summary of Categorical Feature Analysis vs agreement_rate:
+        Feature            Test  F_or_H_Statistic   p_value  Levene_p_value  Significant
+0  new_category  Kruskal-Wallis         34.850921  0.000063    2.074605e-08         True
+2025-06-09 18:37:09,809 - __main__ - INFO - [<module>:264] - 
+----------------------------------------------------------------------
+2025-06-09 18:37:09,810 - __main__ - INFO - [<module>:265] - 3.2 Numerical Feature Analysis vs. Agreement Rate
+2025-06-09 18:37:09,811 - __main__ - INFO - [<module>:266] - ----------------------------------------------------------------------
+2025-06-09 18:37:09,811 - __main__ - INFO - [<module>:272] - 
+Analyzing 'total_value_eth' vs. 'agreement_rate'...
+2025-06-09 18:37:09,815 - __main__ - INFO - [<module>:286] -   Spearman Correlation for 'total_value_eth': rho = 0.115, p-value = 0.00963 (Significant)
+2025-06-09 18:37:10,852 - __main__ - INFO - [<module>:319] - Scatter plot saved: dao_analysis_results\stage3_3_proposal_feature_impact_20250609_183708\s3_3_scatter_total_value_eth_vs_agreement_rate.png
+2025-06-09 18:37:10,871 - __main__ - INFO - [<module>:272] - 
+Analyzing 'desc_length' vs. 'agreement_rate'...
+2025-06-09 18:37:10,874 - __main__ - INFO - [<module>:286] -   Spearman Correlation for 'desc_length': rho = -0.323, p-value = 7.75e-14 (Significant)
+2025-06-09 18:37:11,232 - __main__ - INFO - [<module>:319] - Scatter plot saved: dao_analysis_results\stage3_3_proposal_feature_impact_20250609_183708\s3_3_scatter_desc_length_vs_agreement_rate.png
+2025-06-09 18:37:11,248 - __main__ - INFO - [<module>:272] - 
+Analyzing 'vote_std_dev' vs. 'agreement_rate'...
+2025-06-09 18:37:11,250 - __main__ - INFO - [<module>:286] -   Spearman Correlation for 'vote_std_dev': rho = -0.527, p-value = 1.33e-37 (Significant)
+2025-06-09 18:37:11,597 - __main__ - INFO - [<module>:319] - Scatter plot saved: dao_analysis_results\stage3_3_proposal_feature_impact_20250609_183708\s3_3_scatter_vote_std_dev_vs_agreement_rate.png
+2025-06-09 18:37:11,610 - __main__ - INFO - [<module>:272] - 
+Analyzing 'avg_for_rate' vs. 'agreement_rate'...
+2025-06-09 18:37:11,612 - __main__ - INFO - [<module>:286] -   Spearman Correlation for 'avg_for_rate': rho = 0.508, p-value = 9.51e-35 (Significant)
+2025-06-09 18:37:11,967 - __main__ - INFO - [<module>:319] - Scatter plot saved: dao_analysis_results\stage3_3_proposal_feature_impact_20250609_183708\s3_3_scatter_avg_for_rate_vs_agreement_rate.png
+2025-06-09 18:37:11,982 - __main__ - INFO - [<module>:325] - 
+Summary of Numerical Feature Correlations with agreement_rate:
+                 correlation_rho  p_value
+vote_std_dev              -0.527    0.000
+avg_for_rate               0.508    0.000
+desc_length               -0.323    0.000
+total_value_eth            0.115    0.010
+2025-06-09 18:37:11,984 - __main__ - INFO - [<module>:327] - Numerical feature correlation results saved.
+2025-06-09 18:37:11,984 - __main__ - INFO - [<module>:330] - 
+----------------------------------------------------------------------
+2025-06-09 18:37:11,984 - __main__ - INFO - [<module>:331] - 3.3 Boolean Feature Analysis vs. Agreement Rate
+2025-06-09 18:37:11,984 - __main__ - INFO - [<module>:332] - ----------------------------------------------------------------------
+2025-06-09 18:37:11,985 - __main__ - INFO - [<module>:338] - 
+Analyzing 'has_eth_transfer' vs. 'agreement_rate'...
+2025-06-09 18:37:11,986 - __main__ - INFO - [<module>:352] -   Mean agreement_rate when has_eth_transfer=True: 0.618 (n=323)
+2025-06-09 18:37:11,986 - __main__ - INFO - [<module>:353] -   Mean agreement_rate when has_eth_transfer=False: 0.554 (n=185)
+2025-06-09 18:37:11,987 - __main__ - INFO - [<module>:360] -   Levene test for 'has_eth_transfer': p-value = 0.409 (Equal variances: True)
+2025-06-09 18:37:11,989 - __main__ - INFO - [<module>:363] -   T-test (equal_var=True) for 'has_eth_transfer': t-statistic = 3.159, p-value = 0.00168 (Significant)
+2025-06-09 18:37:12,233 - __main__ - INFO - [<module>:382] - Box plot saved: dao_analysis_results\stage3_3_proposal_feature_impact_20250609_183708\s3_3_boxplot_has_eth_transfer_vs_agreement_rate.png
+2025-06-09 18:37:12,247 - __main__ - INFO - [<module>:338] - 
+Analyzing 'has_weth_interaction' vs. 'agreement_rate'...
+2025-06-09 18:37:12,249 - __main__ - INFO - [<module>:352] -   Mean agreement_rate when has_weth_interaction=True: 0.632 (n=21)
+2025-06-09 18:37:12,249 - __main__ - INFO - [<module>:353] -   Mean agreement_rate when has_weth_interaction=False: 0.593 (n=487)
+2025-06-09 18:37:12,250 - __main__ - INFO - [<module>:360] -   Levene test for 'has_weth_interaction': p-value = 0.477 (Equal variances: True)
+2025-06-09 18:37:12,251 - __main__ - INFO - [<module>:363] -   T-test (equal_var=True) for 'has_weth_interaction': t-statistic = 0.788, p-value = 0.431 
+2025-06-09 18:37:12,853 - __main__ - INFO - [<module>:382] - Box plot saved: dao_analysis_results\stage3_3_proposal_feature_impact_20250609_183708\s3_3_boxplot_has_weth_interaction_vs_agreement_rate.png
+2025-06-09 18:37:12,876 - __main__ - INFO - [<module>:338] - 
+Analyzing 'has_approve' vs. 'agreement_rate'...
+2025-06-09 18:37:12,880 - __main__ - INFO - [<module>:352] -   Mean agreement_rate when has_approve=True: 0.613 (n=12)
+2025-06-09 18:37:12,881 - __main__ - INFO - [<module>:353] -   Mean agreement_rate when has_approve=False: 0.594 (n=496)
+2025-06-09 18:37:12,883 - __main__ - INFO - [<module>:360] -   Levene test for 'has_approve': p-value = 0.00646 (Equal variances: False)
+2025-06-09 18:37:12,888 - __main__ - INFO - [<module>:363] -   T-test (equal_var=False) for 'has_approve': t-statistic = 0.165, p-value = 0.872 
+2025-06-09 18:37:13,510 - __main__ - INFO - [<module>:382] - Box plot saved: dao_analysis_results\stage3_3_proposal_feature_impact_20250609_183708\s3_3_boxplot_has_approve_vs_agreement_rate.png
+2025-06-09 18:37:13,552 - __main__ - INFO - [<module>:338] - 
+Analyzing 'has_create_stream' vs. 'agreement_rate'...
+2025-06-09 18:37:13,555 - __main__ - INFO - [<module>:352] -   Mean agreement_rate when has_create_stream=True: 0.858 (n=5)
+2025-06-09 18:37:13,556 - __main__ - INFO - [<module>:353] -   Mean agreement_rate when has_create_stream=False: 0.592 (n=503)
+2025-06-09 18:37:13,557 - __main__ - INFO - [<module>:360] -   Levene test for 'has_create_stream': p-value = 0.0158 (Equal variances: False)
+2025-06-09 18:37:13,560 - __main__ - INFO - [<module>:363] -   T-test (equal_var=False) for 'has_create_stream': t-statistic = 8.588, p-value = 0.000369 (Significant)
+2025-06-09 18:37:14,240 - __main__ - INFO - [<module>:382] - Box plot saved: dao_analysis_results\stage3_3_proposal_feature_impact_20250609_183708\s3_3_boxplot_has_create_stream_vs_agreement_rate.png
+2025-06-09 18:37:14,298 - __main__ - INFO - [<module>:387] - 
+Summary of Boolean Feature Analysis vs agreement_rate:
+                Feature                   Test  Statistic   p_value  Levene_p_value  Significant
+0      has_eth_transfer   T-test (eq_var=True)   3.158569  0.001680        0.409145         True
+1  has_weth_interaction   T-test (eq_var=True)   0.787622  0.431287        0.477408        False
+2           has_approve  T-test (eq_var=False)   0.164574  0.872221        0.006456        False
+3     has_create_stream  T-test (eq_var=False)   8.587780  0.000369        0.015802         True
+2025-06-09 18:37:14,302 - __main__ - INFO - [<module>:391] - 
+======================================================================
+2025-06-09 18:37:14,302 - __main__ - INFO - [<module>:392] - Stage 3.3 Proposal Feature Impact Analysis Complete
+2025-06-09 18:37:14,302 - __main__ - INFO - [<module>:393] - ======================================================================
+2025-06-09 18:37:14,303 - __main__ - INFO - [<module>:394] - Results saved in: dao_analysis_results\stage3_3_proposal_feature_impact_20250609_183708
+2025-06-09 18:37:14,303 - __main__ - INFO - [<module>:395] - Log file saved to: dao_analysis_results\stage3_3_proposal_feature_impact_20250609_183708\stage3_3_proposal_feature_impact_log.txt

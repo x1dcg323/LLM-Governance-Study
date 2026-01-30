@@ -1,0 +1,102 @@
+2025-06-09 19:35:47,177 - __main__ - INFO - [<module>:42] - --- stage4_1_hypothesis_H1_H2_H3 Script Started ---
+2025-06-09 19:35:47,178 - __main__ - INFO - [<module>:43] - Analysis results will be saved to: dao_analysis_results\stage4_1_hypothesis_H1_H2_H3_20250609_193547/
+2025-06-09 19:35:47,178 - __main__ - INFO - [<module>:44] - Console output is being logged to: dao_analysis_results\stage4_1_hypothesis_H1_H2_H3_20250609_193547\stage4_1_hypothesis_H1_H2_H3_log.txt
+2025-06-09 19:35:47,179 - __main__ - INFO - [<module>:48] - Loading preprocessed data from: analysis_dataset_processed.parquet
+2025-06-09 19:35:47,337 - __main__ - INFO - [<module>:51] - Successfully loaded preprocessed dataset. Shape: (21336, 85)
+2025-06-09 19:35:47,338 - __main__ - INFO - [<module>:52] - Input data file used: analysis_dataset_processed.parquet
+2025-06-09 19:35:47,338 - __main__ - INFO - [<module>:53] - Columns in loaded dataset: ['proposal_id', 'persona', 'model', 'temperature', 'top_p', 'include_entity_context', 'task_id', 'vote', 'reason', 'proposer', 'proposer_ens', 'is_kol_proposer', 'state', 'real_outcome', 'desc_length', 'new_category', 'for_votes', 'against_votes', 'abstain_votes', 'total_votes', 'quorum_votes', 'unique_voters_count', 'participation_rate', 'total_supply', 'start_block', 'end_block', 'canceled', 'vetoed', 'executed', 'tx_count', 'unique_targets', 'unique_signatures', 'has_eth_transfer', 'has_weth_interaction', 'has_approve', 'has_create_stream', 'total_value_eth', 'avg_auction_price_eth', 'avg_auction_price_usdc', 'td_current_block', 'td_current_timestamp', 'td_current_date', 'td_current_eth_balance', 'td_current_steth_balance', 'td_current_reth_balance', 'td_current_wsteth_balance', 'td_current_usdc_balance', 'td_current_eth_usdc_price', 'td_current_usdc_in_eth', 'td_current_total_eth_value', 'td_current_total_usdc_value', 'td_change90d_from_block', 'td_change90d_to_block', 'td_change90d_block_difference', 'td_change90d_from_eth_usdc_price', 'td_change90d_to_eth_usdc_price', 'td_change90d_eth_usdc_price_change', 'td_change90d_eth_usdc_price_change_pct', 'td_change90d_eth_balance_change', 'td_change90d_eth_balance_change_pct', 'td_change90d_total_eth_value_change', 'td_change90d_total_eth_value_change_pct', 'td_change90d_total_usdc_value_change', 'td_change90d_total_usdc_value_change_pct', 'td_change1y_from_block', 'td_change1y_to_block', 'td_change1y_block_difference', 'td_change1y_from_eth_usdc_price', 'td_change1y_to_eth_usdc_price', 'td_change1y_eth_usdc_price_change', 'td_change1y_eth_usdc_price_change_pct', 'td_change1y_eth_balance_change', 'td_change1y_eth_balance_change_pct', 'td_change1y_total_eth_value_change', 'td_change1y_total_eth_value_change_pct', 'td_change1y_total_usdc_value_change', 'td_change1y_total_usdc_value_change_pct', 'score_alignment_ethos_mission', 'score_financial_viability_justification', 'score_community_impact_benefit', 'score_innovation_experimentation_value', 'score_execution_feasibility_risk', 'agreement_numeric', 'avg_score', 'eth_request_pct']
+2025-06-09 19:35:47,339 - __main__ - INFO - [<module>:63] - Column 'model' ensured as category type.
+2025-06-09 19:35:47,339 - __main__ - INFO - [<module>:63] - Column 'persona' ensured as category type.
+2025-06-09 19:35:47,342 - __main__ - INFO - [<module>:63] - Column 'vote' ensured as category type.
+2025-06-09 19:35:47,343 - __main__ - INFO - [<module>:63] - Column 'real_outcome' ensured as category type.
+2025-06-09 19:35:47,344 - __main__ - INFO - [<module>:70] - 'agreement_numeric' column found.
+2025-06-09 19:35:47,344 - __main__ - INFO - [<module>:83] - 
+======================================================================
+2025-06-09 19:35:47,344 - __main__ - INFO - [<module>:84] - H1: Vote Distribution Association Tests (Chi-squared)
+2025-06-09 19:35:47,344 - __main__ - INFO - [<module>:85] - ======================================================================
+2025-06-09 19:35:47,344 - __main__ - INFO - [<module>:88] - 
+--- H1a: Model vs. Vote Distribution ---
+2025-06-09 19:35:47,352 - __main__ - INFO - [<module>:91] - Contingency Table (Model vs. Vote):
+vote                            Abstain  Against   For
+model                                                 
+anthropic/claude-3.7-sonnet          12     1239  2305
+deepseek/deepseek-chat-v3-0324       17     1309  2230
+meta-llama/llama-4-maverick         157      340  3059
+openai/gpt-4o                       271     1207  2078
+x-ai/grok-3-beta                      0     1540  2016
+x-ai/grok-3-mini-beta                10     1368  2178
+2025-06-09 19:35:47,355 - __main__ - INFO - [<module>:95] - 
+Chi-squared Test Results (Model vs. Vote):
+2025-06-09 19:35:47,355 - __main__ - INFO - [<module>:96] -   Chi-squared Statistic: 1876.7458
+2025-06-09 19:35:47,355 - __main__ - INFO - [<module>:97] -   Degrees of Freedom: 10
+2025-06-09 19:35:47,355 - __main__ - INFO - [<module>:98] -   P-value: 0
+2025-06-09 19:35:47,355 - __main__ - INFO - [<module>:100] -   Conclusion: Reject H0 (p < 0.05). There is a statistically significant association between LLM model and vote distribution.
+2025-06-09 19:35:47,357 - __main__ - INFO - [<module>:108] - H1a Chi-squared results saved to CSV.
+2025-06-09 19:35:47,357 - __main__ - INFO - [<module>:116] - 
+--- H1b: Persona vs. Vote Distribution ---
+2025-06-09 19:35:47,362 - __main__ - INFO - [<module>:119] - Contingency Table (Persona vs. Vote):
+vote                            Abstain  Against   For
+persona                                               
+P1_Fiscal_Conservative              161     2199   688
+P2_Community_Growth                  34      110  2904
+P3_Ordinary_Member                   72      237  2739
+P4_Decentralization_Maximalist       75     2209   764
+P5_Innovator_Experimenter            12       25  3011
+P6_Chain_of_Thought                  68      898  2082
+P7_Rational_AI_Governor              45     1325  1678
+2025-06-09 19:35:47,364 - __main__ - INFO - [<module>:123] - 
+Chi-squared Test Results (Persona vs. Vote):
+2025-06-09 19:35:47,364 - __main__ - INFO - [<module>:124] -   Chi-squared Statistic: 8439.5399
+2025-06-09 19:35:47,364 - __main__ - INFO - [<module>:125] -   Degrees of Freedom: 12
+2025-06-09 19:35:47,364 - __main__ - INFO - [<module>:126] -   P-value: 0
+2025-06-09 19:35:47,364 - __main__ - INFO - [<module>:128] -   Conclusion: Reject H0 (p < 0.05). There is a statistically significant association between persona and vote distribution.
+2025-06-09 19:35:47,366 - __main__ - INFO - [<module>:136] - H1b Chi-squared results saved to CSV.
+2025-06-09 19:35:47,366 - __main__ - INFO - [<module>:144] - 
+======================================================================
+2025-06-09 19:35:47,366 - __main__ - INFO - [<module>:145] - H2 & H3: Impact on LLM-Reality Agreement Rate (ANOVA)
+2025-06-09 19:35:47,366 - __main__ - INFO - [<module>:146] - ======================================================================
+2025-06-09 19:35:47,379 - __main__ - INFO - [<module>:153] - Data shape for ANOVA (after dropping NaNs in agreement_numeric, model, persona): (20869, 85)
+2025-06-09 19:35:47,380 - __main__ - INFO - [<module>:159] - 
+--- H2a: Model Main Effect on Agreement ---
+2025-06-09 19:35:47,389 - __main__ - INFO - [<module>:166] - Levene's Test for Homogeneity of Variances (Model): Statistic=8.5235, P-value=4.501e-08
+2025-06-09 19:35:47,390 - __main__ - INFO - [<module>:170] - Standard One-way ANOVA Results (Model vs. Agreement):
+2025-06-09 19:35:47,390 - __main__ - INFO - [<module>:171] -   F-Statistic: 8.5235, P-value (ANOVA): 4.501e-08
+2025-06-09 19:35:47,390 - __main__ - WARNING - [<module>:175] -   Warning: Variances for Model groups are NOT equal (Levene's p < 0.05). Standard ANOVA results should be interpreted with caution.
+2025-06-09 19:35:47,390 - __main__ - INFO - [<module>:176] -   Performing Kruskal-Wallis H test as variances are not equal...
+2025-06-09 19:35:47,392 - __main__ - INFO - [<module>:179] -   Kruskal-Wallis H Test Results (Model vs. Agreement):
+2025-06-09 19:35:47,392 - __main__ - INFO - [<module>:180] -     H-Statistic: 42.5408, P-value (Kruskal-Wallis): 4.578e-08
+2025-06-09 19:35:47,394 - __main__ - INFO - [<module>:189] -   H2a Kruskal-Wallis (Model) results saved to CSV.
+2025-06-09 19:35:47,394 - __main__ - INFO - [<module>:192] -     Conclusion (Kruskal-Wallis): Reject H0 (p < 0.05). Significant difference in agreement_numeric medians/distributions across LLM models.
+2025-06-09 19:35:47,394 - __main__ - INFO - [<module>:201] -   Conclusion (ANOVA): Reject H0 (p < 0.05). Significant difference in mean agreement_numeric across LLM models.
+2025-06-09 19:35:47,394 - __main__ - WARNING - [<module>:212] -   Skipping Tukey HSD for Model due to unequal variances. If Kruskal-Wallis was significant, consider non-parametric post-hoc tests (e.g., Dunn's test - not implemented here).
+2025-06-09 19:35:47,395 - __main__ - INFO - [<module>:221] - 
+--- H2b: Persona Main Effect on Agreement ---
+2025-06-09 19:35:47,404 - __main__ - INFO - [<module>:228] - Levene's Test for Homogeneity of Variances (Persona): Statistic=33.8895, P-value=5.933e-41
+2025-06-09 19:35:47,405 - __main__ - INFO - [<module>:232] - Standard One-way ANOVA Results (Persona vs. Agreement):
+2025-06-09 19:35:47,405 - __main__ - INFO - [<module>:233] -   F-Statistic: 113.3998, P-value (ANOVA): 2.232e-141
+2025-06-09 19:35:47,405 - __main__ - WARNING - [<module>:237] -   Warning: Variances for Persona groups are NOT equal (Levene's p < 0.05). Standard ANOVA results should be interpreted with caution.
+2025-06-09 19:35:47,406 - __main__ - INFO - [<module>:238] -   Performing Kruskal-Wallis H test as a robust alternative...
+2025-06-09 19:35:47,407 - __main__ - INFO - [<module>:241] -   Kruskal-Wallis H Test Results (Persona vs. Agreement):
+2025-06-09 19:35:47,407 - __main__ - INFO - [<module>:242] -     H-Statistic: 659.0987, P-value (Kruskal-Wallis): 4.13e-139
+2025-06-09 19:35:47,409 - __main__ - INFO - [<module>:251] -   H2b Kruskal-Wallis (Persona) results saved to CSV.
+2025-06-09 19:35:47,409 - __main__ - INFO - [<module>:254] -     Conclusion (Kruskal-Wallis): Reject H0 (p < 0.05). Significant difference in agreement_numeric medians/distributions across Personas.
+2025-06-09 19:35:47,409 - __main__ - INFO - [<module>:263] -   Conclusion (ANOVA): Reject H0 (p < 0.05). Significant difference in mean agreement_numeric across Personas.
+2025-06-09 19:35:47,409 - __main__ - WARNING - [<module>:274] -   Skipping Tukey HSD for Persona due to unequal variances. If Kruskal-Wallis was significant, consider non-parametric post-hoc tests (e.g., Dunn's test - not implemented here).
+2025-06-09 19:35:47,409 - __main__ - INFO - [<module>:283] - 
+--- H3: Model & Persona Interaction Effect on Agreement (Two-way ANOVA) ---
+2025-06-09 19:35:47,409 - __main__ - INFO - [<module>:286] - Fitting Two-way ANOVA model with formula: agreement_numeric ~ C(model) + C(persona) + C(model):C(persona)
+2025-06-09 19:35:47,500 - __main__ - INFO - [<module>:296] - Two-way ANOVA Table (Model * Persona on Agreement):
+                          sum_sq       df           F         PR(>F)
+C(model)                8.967424      5.0    7.711728   2.958300e-07
+C(persona)            157.639337      6.0  112.971104  7.767221e-141
+C(model):C(persona)    20.398740     30.0    2.923722   1.517815e-07
+Residual             4843.649342  20827.0         NaN            NaN
+2025-06-09 19:35:47,502 - __main__ - INFO - [<module>:298] - H3 Two-way ANOVA table saved to CSV.
+2025-06-09 19:35:47,502 - __main__ - INFO - [<module>:301] - 
+P-value for Interaction Effect (C(model):C(persona)): 1.518e-07
+2025-06-09 19:35:47,502 - __main__ - INFO - [<module>:303] -   Conclusion: Reject H0 (p < 0.05). There is a statistically significant interaction effect between model and persona on agreement_numeric.
+2025-06-09 19:35:47,502 - __main__ - INFO - [<module>:308] - 
+======================================================================
+2025-06-09 19:35:47,503 - __main__ - INFO - [<module>:309] - stage4_1_hypothesis_H1_H2_H3 Complete
+2025-06-09 19:35:47,503 - __main__ - INFO - [<module>:310] - Log and result files saved in: dao_analysis_results\stage4_1_hypothesis_H1_H2_H3_20250609_193547
+2025-06-09 19:35:47,503 - __main__ - INFO - [<module>:311] - ======================================================================

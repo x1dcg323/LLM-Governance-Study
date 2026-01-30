@@ -1,0 +1,30 @@
+Feature,Importance
+avg_score,0.5546893046738876
+persona_P5_Innovator_Experimenter,0.06315752293672532
+persona_P2_Community_Growth,0.049664345446428344
+persona_P4_Decentralization_Maximalist,0.037726408674453045
+persona_P3_Ordinary_Member,0.03403315544257927
+td_current_total_usdc_value,0.028667983210174844
+model_meta-llama/llama-4-maverick,0.0259330730296221
+avg_auction_price_eth,0.02497103402776385
+desc_length,0.022746657069708773
+td_change1y_total_usdc_value_change_pct,0.021889942529726387
+persona_P6_Chain_of_Thought,0.015548278422864128
+td_current_eth_usdc_price,0.014823933864982923
+td_change90d_total_usdc_value_change_pct,0.01430071310368801
+eth_request_pct,0.011751102991376617
+total_value_eth,0.011658496133543176
+model_x-ai/grok-3-beta,0.011412570576401264
+persona_P7_Rational_AI_Governor,0.010329460852368121
+model_x-ai/grok-3-mini-beta,0.010082670259011436
+new_category_Meta-Governance - Protocol & Rules,0.010049924531112956
+model_deepseek/deepseek-chat-v3-0324,0.005673816074112096
+model_openai/gpt-4o,0.004973846492413267
+new_category_Funding Request - Software & Digital Infrastructure,0.004519570392133694
+new_category_Meta-Governance - Treasury & Finance,0.002686873457498688
+new_category_Funding Request - Media & Content Creation,0.002523209194545373
+new_category_Funding Request - Events & Activations,0.002123699089287591
+new_category_Funding Request - Public Goods & Social Impact,0.0016677736017457938
+new_category_Funding Request - Physical Goods & Merch,0.0012437619262544311
+new_category_Funding Request - Marketing & Brand Building,0.0009331523424507778
+new_category_Other,0.00021771965314037713

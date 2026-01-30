@@ -1,0 +1,56 @@
+2025-07-21 16:31:31,293 - __main__ - INFO - [main:64] - --- analyse_committee_decision Script Started ---
+2025-07-21 16:31:31,293 - __main__ - INFO - [main:65] - Analysis results will be saved to: dao_analysis_results\analyse_committee_decision_20250721_163131/
+2025-07-21 16:31:31,294 - __main__ - INFO - [main:68] - 
+--- STEP 1: Data Loading and Preparation ---
+2025-07-21 16:31:31,471 - __main__ - INFO - [main:71] - Successfully loaded data from 'analysis_dataset_processed.parquet'. Shape: (21336, 85)
+2025-07-21 16:31:31,486 - __main__ - INFO - [main:81] - Filtered for 'For'/'Against' votes. Working dataset shape: (20869, 86)
+2025-07-21 16:31:31,486 - __main__ - INFO - [main:84] - 
+--- STEP 2: Intra-Logic Model Agreement Analysis ---
+2025-07-21 16:31:31,505 - __main__ - INFO - [main:108] - Distribution of agreement patterns among models for the same persona-proposal:
+2025-07-21 16:31:31,506 - __main__ - INFO - [main:109] - 
+agreement_pattern
+Unanimous (6-0)            58.21%
+High Agreement (5-1)       24.18%
+Majority Agreement (4-2)   11.36%
+Other                       3.68%
+Split (3-3)                 2.56%
+2025-07-21 16:31:31,509 - __main__ - INFO - [main:111] - Intra-logic model agreement statistics saved to: dao_analysis_results\analyse_committee_decision_20250721_163131\intra_logic_model_agreement.csv
+2025-07-21 16:31:31,510 - __main__ - INFO - [main:114] - 
+--- STEP 3: Aggregating model votes to form 7 Logic Consensus Evaluators ---
+2025-07-21 16:31:31,516 - __main__ - INFO - [main:121] - Successfully created logic consensus votes. Shape: (508, 7)
+2025-07-21 16:31:31,522 - __main__ - INFO - [main:124] - 
+--- STEP 4: Building 'AI Committees' from Logic Consensus Votes ---
+2025-07-21 16:31:31,533 - __main__ - INFO - [main:151] - Created Balanced, Conservative, and Innovative AI Committees.
+2025-07-21 16:31:31,533 - __main__ - INFO - [main:152] - 
+Decision distribution for each committee type:
+2025-07-21 16:31:31,534 - __main__ - INFO - [main:154] - 
+--- balanced_committee_decision ---
+2025-07-21 16:31:31,534 - __main__ - INFO - [main:157] - balanced_committee_decision
+For       66.54%
+Against   30.31%
+Tie        3.15%
+2025-07-21 16:31:31,534 - __main__ - INFO - [main:154] - 
+--- rational_dominant_committee_decision ---
+2025-07-21 16:31:31,535 - __main__ - INFO - [main:157] - rational_dominant_committee_decision
+For       56.10%
+Against   43.90%
+2025-07-21 16:31:31,535 - __main__ - INFO - [main:154] - 
+--- conservative_committee_decision ---
+2025-07-21 16:31:31,535 - __main__ - INFO - [main:157] - conservative_committee_decision
+Against   74.02%
+For       25.98%
+2025-07-21 16:31:31,535 - __main__ - INFO - [main:154] - 
+--- innovative_committee_decision ---
+2025-07-21 16:31:31,535 - __main__ - INFO - [main:157] - innovative_committee_decision
+For       98.23%
+Against    1.77%
+2025-07-21 16:31:31,536 - __main__ - INFO - [main:160] - 
+--- STEP 5: Comparing Committee Decisions with Real-World Outcomes ---
+2025-07-21 16:31:31,539 - __main__ - INFO - [main:185] - Overall Divergence Rate for 'balanced_committee_decision': 33.74%
+2025-07-21 16:31:31,540 - __main__ - INFO - [main:185] - Overall Divergence Rate for 'rational_dominant_committee_decision': 36.02%
+2025-07-21 16:31:31,541 - __main__ - INFO - [main:185] - Overall Divergence Rate for 'conservative_committee_decision': 51.97%
+2025-07-21 16:31:31,542 - __main__ - INFO - [main:185] - Overall Divergence Rate for 'innovative_committee_decision': 34.45%
+2025-07-21 16:31:31,545 - __main__ - INFO - [main:189] - Final committee decision analysis saved to: dao_analysis_results\analyse_committee_decision_20250721_163131\committee_decision_analysis.csv
+2025-07-21 16:31:31,545 - __main__ - INFO - [main:190] - File path: E:\Nounsagent\nounspaper\paper_new\claude_analyse\dao_analysis_results\analyse_committee_decision_20250721_163131\committee_decision_analysis.csv
+2025-07-21 16:31:31,545 - __main__ - INFO - [main:192] - 
+--- analyse_committee_decision Script Finished ---

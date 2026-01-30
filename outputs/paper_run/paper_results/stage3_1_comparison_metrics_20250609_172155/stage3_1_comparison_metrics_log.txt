@@ -1,0 +1,54 @@
+2025-06-09 17:21:55,889 - __main__ - INFO - [<module>:52] - --- Stage 3.1: Detailed Comparison Metrics Assessment Script Started ---
+2025-06-09 17:21:55,890 - __main__ - INFO - [<module>:53] - Analysis results will be saved to: dao_analysis_results\stage3_1_comparison_metrics_20250609_172155/
+2025-06-09 17:21:55,890 - __main__ - INFO - [<module>:54] - Console output is being logged to: dao_analysis_results\stage3_1_comparison_metrics_20250609_172155\stage3_1_comparison_metrics_log.txt
+2025-06-09 17:21:56,057 - __main__ - INFO - [<module>:63] - Successfully loaded preprocessed dataset. Shape: (21336, 85)
+2025-06-09 17:21:56,058 - __main__ - INFO - [<module>:153] - ======================================================================
+2025-06-09 17:21:56,060 - __main__ - INFO - [<module>:154] - Stage 3.1: Detailed Comparison Metrics Assessment (Using Preprocessed Data)
+2025-06-09 17:21:56,060 - __main__ - INFO - [<module>:155] - ======================================================================
+2025-06-09 17:21:56,061 - __main__ - INFO - [<module>:158] - Using preprocessed dataset. Initial shape for Stage 3.1: (21336, 85)
+2025-06-09 17:21:56,072 - __main__ - INFO - [<module>:172] - Dataset size for metrics calculation (after dropping NaN agreement_numeric): (20869, 85)
+2025-06-09 17:21:56,089 - __main__ - INFO - [<module>:184] - Final dataset size for metrics after mapping LLM vote: (20869, 86)
+2025-06-09 17:21:56,089 - __main__ - INFO - [<module>:191] - 
+Calculating Overall Performance Metrics...
+2025-06-09 17:21:56,335 - __main__ - INFO - [<module>:197] - Overall Performance Metrics:
+         Accuracy  Precision  Recall  F1_Score  Specificity   MCC
+Overall     0.594      0.686   0.698     0.692        0.399 0.097
+2025-06-09 17:21:56,335 - __main__ - INFO - [<module>:200] - 
+Calculating Performance Metrics per Model...
+2025-06-09 17:21:56,599 - __main__ - INFO - [<module>:212] - Performance Metrics per Model:
+                                Accuracy  Precision  Recall  F1_Score  Specificity   MCC
+meta-llama/llama-4-maverick        0.635      0.658   0.913     0.765        0.123 0.057
+anthropic/claude-3.7-sonnet        0.606      0.699   0.696     0.698        0.436 0.132
+deepseek/deepseek-chat-v3-0324     0.596      0.699   0.673     0.686        0.451 0.123
+openai/gpt-4o                      0.583      0.689   0.664     0.676        0.428 0.091
+x-ai/grok-3-mini-beta              0.578      0.689   0.647     0.668        0.448 0.093
+x-ai/grok-3-beta                   0.567      0.694   0.602     0.645        0.500 0.098
+2025-06-09 17:21:56,600 - __main__ - INFO - [<module>:215] - 
+Calculating Performance Metrics per Persona...
+2025-06-09 17:21:56,867 - __main__ - INFO - [<module>:227] - Performance Metrics per Persona:
+                                Accuracy  Precision  Recall  F1_Score  Specificity    MCC
+P5_Innovator_Experimenter          0.648      0.652   0.989     0.786        0.004 -0.036
+P3_Ordinary_Member                 0.660      0.673   0.941     0.784        0.120  0.107
+P2_Community_Growth                0.650      0.658   0.969     0.784        0.047  0.041
+P6_Chain_of_Thought                0.655      0.723   0.769     0.745        0.437  0.213
+P7_Rational_AI_Governor            0.629      0.754   0.644     0.695        0.602  0.235
+P1_Fiscal_Conservative             0.464      0.731   0.270     0.394        0.819  0.099
+P4_Decentralization_Maximalist     0.447      0.691   0.273     0.391        0.773  0.050
+2025-06-09 17:21:56,867 - __main__ - INFO - [<module>:230] - 
+Saving all calculated performance metrics to CSV...
+2025-06-09 17:21:56,872 - __main__ - INFO - [<module>:245] - Performance metrics saved to: dao_analysis_results\stage3_1_comparison_metrics_20250609_172155\s3_1_performance_metrics.csv
+2025-06-09 17:21:56,872 - __main__ - INFO - [<module>:252] - 
+Generating Visualizations...
+2025-06-09 17:21:57,202 - __main__ - INFO - [<module>:301] - Overall confusion matrix plot saved.
+2025-06-09 17:21:58,495 - __main__ - INFO - [<module>:323] - Per-model confusion matrix plots saved.
+2025-06-09 17:22:00,734 - __main__ - INFO - [<module>:345] - Per-persona confusion matrix plots saved.
+2025-06-09 17:22:00,734 - __main__ - INFO - [<module>:352] - Generating per-model performance metrics bar chart...
+2025-06-09 17:22:02,198 - __main__ - INFO - [<module>:359] - Per-model metrics comparison bar chart saved.
+2025-06-09 17:22:02,198 - __main__ - INFO - [<module>:363] - Generating per-persona performance metrics bar chart...
+2025-06-09 17:22:03,576 - __main__ - INFO - [<module>:370] - Per-persona metrics comparison bar chart saved.
+2025-06-09 17:22:03,577 - __main__ - INFO - [<module>:373] - 
+======================================================================
+2025-06-09 17:22:03,577 - __main__ - INFO - [<module>:374] - Stage 3.1 Detailed Comparison Metrics Assessment Complete
+2025-06-09 17:22:03,578 - __main__ - INFO - [<module>:375] - ======================================================================
+2025-06-09 17:22:03,578 - __main__ - INFO - [<module>:376] - Results saved in: dao_analysis_results\stage3_1_comparison_metrics_20250609_172155
+2025-06-09 17:22:03,578 - __main__ - INFO - [<module>:377] - Log file saved to: dao_analysis_results\stage3_1_comparison_metrics_20250609_172155\stage3_1_comparison_metrics_log.txt

@@ -1,0 +1,174 @@
+2025-06-09 21:07:36,015 - __main__ - INFO - [<module>:43] - --- stability_check_table Script Started ---
+2025-06-09 21:07:36,015 - __main__ - INFO - [<module>:44] - Analysis results will be saved to: dao_analysis_results\stability_check_table_20250609_210736/
+2025-06-09 21:07:36,017 - __main__ - INFO - [<module>:45] - Console output is being logged to: dao_analysis_results\stability_check_table_20250609_210736\stability_check_table_log.txt
+2025-06-09 21:07:36,017 - __main__ - INFO - [<module>:272] - --- Step 1: Loading All Raw Stability Experiment Data ---
+2025-06-09 21:07:36,018 - __main__ - INFO - [load_jsonl_data:63] - Attempting to load Exp1 Data from: dataset/simulation_results_3model_3temp.jsonl
+2025-06-09 21:07:36,111 - __main__ - INFO - [load_jsonl_data:77] - Successfully loaded 3150 records from dataset/simulation_results_3model_3temp.jsonl. Shape: (3150, 12)
+2025-06-09 21:07:36,114 - __main__ - INFO - [load_jsonl_data:63] - Attempting to load Exp2 Data from: dataset/simulation_results_grok3_3temp.jsonl
+2025-06-09 21:07:36,590 - __main__ - INFO - [load_jsonl_data:77] - Successfully loaded 10668 records from dataset/simulation_results_grok3_3temp.jsonl. Shape: (10668, 12)
+2025-06-09 21:07:36,597 - __main__ - INFO - [load_jsonl_data:63] - Attempting to load Run1 Data (Exp3) from: dataset/simulation_results_run1.jsonl
+2025-06-09 21:07:36,659 - __main__ - INFO - [load_jsonl_data:77] - Successfully loaded 1400 records from dataset/simulation_results_run1.jsonl. Shape: (1400, 13)
+2025-06-09 21:07:36,660 - __main__ - INFO - [load_jsonl_data:63] - Attempting to load Run2 Data (Exp3) from: dataset/simulation_results_run2.jsonl
+2025-06-09 21:07:36,718 - __main__ - INFO - [load_jsonl_data:77] - Successfully loaded 1400 records from dataset/simulation_results_run2.jsonl. Shape: (1400, 13)
+2025-06-09 21:07:36,719 - __main__ - INFO - [<module>:278] - 
+--- Step 2: Preprocessing Stability DataFrames ---
+2025-06-09 21:07:36,720 - __main__ - INFO - [preprocess_stability_df:92] - Preprocessing DataFrame: df_exp1. Initial shape: (3150, 12)
+2025-06-09 21:07:36,746 - __main__ - INFO - [preprocess_stability_df:108] - Scores extracted for df_exp1. Found: ['score_alignment_ethos_mission', 'score_financial_viability_justification', 'score_community_impact_benefit', 'score_innovation_experimentation_value', 'score_execution_feasibility_risk']
+2025-06-09 21:07:36,767 - __main__ - INFO - [preprocess_stability_df:129] - Preprocessing for df_exp1 complete. Final shape: (3150, 16)
+2025-06-09 21:07:36,768 - __main__ - INFO - [preprocess_stability_df:92] - Preprocessing DataFrame: df_exp2. Initial shape: (10668, 12)
+2025-06-09 21:07:36,860 - __main__ - INFO - [preprocess_stability_df:108] - Scores extracted for df_exp2. Found: ['score_alignment_ethos_mission', 'score_financial_viability_justification', 'score_community_impact_benefit', 'score_innovation_experimentation_value', 'score_execution_feasibility_risk']
+2025-06-09 21:07:36,917 - __main__ - INFO - [preprocess_stability_df:129] - Preprocessing for df_exp2 complete. Final shape: (10668, 16)
+2025-06-09 21:07:36,918 - __main__ - INFO - [preprocess_stability_df:92] - Preprocessing DataFrame: df_run1. Initial shape: (1400, 13)
+2025-06-09 21:07:36,935 - __main__ - INFO - [preprocess_stability_df:108] - Scores extracted for df_run1. Found: ['score_alignment_ethos_mission', 'score_financial_viability_justification', 'score_community_impact_benefit', 'score_innovation_experimentation_value', 'score_execution_feasibility_risk']
+2025-06-09 21:07:36,948 - __main__ - INFO - [preprocess_stability_df:129] - Preprocessing for df_run1 complete. Final shape: (1400, 17)
+2025-06-09 21:07:36,949 - __main__ - INFO - [preprocess_stability_df:92] - Preprocessing DataFrame: df_run2. Initial shape: (1400, 13)
+2025-06-09 21:07:36,964 - __main__ - INFO - [preprocess_stability_df:108] - Scores extracted for df_run2. Found: ['score_alignment_ethos_mission', 'score_financial_viability_justification', 'score_community_impact_benefit', 'score_innovation_experimentation_value', 'score_execution_feasibility_risk']
+2025-06-09 21:07:36,975 - __main__ - INFO - [preprocess_stability_df:129] - Preprocessing for df_run2 complete. Final shape: (1400, 17)
+2025-06-09 21:07:36,976 - __main__ - INFO - [<module>:292] - Using score columns for Table X.4: ['score_alignment_ethos_mission', 'score_execution_feasibility_risk', 'score_innovation_experimentation_value', 'score_community_impact_benefit', 'score_financial_viability_justification']
+2025-06-09 21:07:36,976 - __main__ - INFO - [<module>:294] - 
+--- Step 3: Merging Run1 and Run2 for Exp3 Analysis ---
+2025-06-09 21:07:36,992 - __main__ - INFO - [<module>:311] - Successfully merged Run1 and Run2 into df_exp3_merged (1400 rows).
+2025-06-09 21:07:36,992 - __main__ - INFO - [<module>:316] - 
+--- Step 4: Calculating Consistency Flags ---
+2025-06-09 21:07:36,998 - __main__ - INFO - [<module>:321] - Consistency flag 'is_consistent_vote' calculated for Exp 1.
+2025-06-09 21:07:37,003 - __main__ - INFO - [<module>:330] - Consistency flag 'is_consistent_vote' calculated for Exp 2.
+2025-06-09 21:07:37,006 - __main__ - INFO - [<module>:336] - Consistency flag 'is_consistent_vote' calculated for Exp 3 (merged runs).
+2025-06-09 21:07:37,007 - __main__ - INFO - [<module>:342] - 
+--- Step 5: Loading and Processing Proposal Features ---
+2025-06-09 21:07:37,349 - __main__ - INFO - [<module>:357] - Successfully processed 766 proposals from features file.
+2025-06-09 21:07:37,349 - __main__ - INFO - [<module>:362] - 
+--- Step 6: Merging Proposal Features into Experiment DataFrames ---
+2025-06-09 21:07:37,349 - __main__ - INFO - [<module>:368] - Merging features: ['proposal_desc_length', 'new_category'] into experiment DataFrames.
+2025-06-09 21:07:37,356 - __main__ - INFO - [<module>:378] - Features merged into df_exp1. New columns include: ['proposal_desc_length', 'new_category']
+2025-06-09 21:07:37,371 - __main__ - INFO - [<module>:378] - Features merged into df_exp2. New columns include: ['proposal_desc_length', 'new_category']
+2025-06-09 21:07:37,378 - __main__ - INFO - [<module>:378] - Features merged into df_exp3_merged. New columns include: ['proposal_desc_length', 'new_category']
+2025-06-09 21:07:37,380 - __main__ - INFO - [<module>:387] - 
+======================================================================
+2025-06-09 21:07:37,381 - __main__ - INFO - [<module>:387] - --- Generating Stability Check Tables ---
+2025-06-09 21:07:37,381 - __main__ - INFO - [<module>:387] - ======================================================================
+2025-06-09 21:07:37,381 - __main__ - INFO - [<module>:391] - 
+--- Generating Table X.1: Voting Inconsistency Rates ---
+2025-06-09 21:07:37,398 - __main__ - INFO - [<module>:418] - Ensured 'model' column in df_exp3_merged is category for Table X.1.
+2025-06-09 21:07:37,399 - __main__ - INFO - [<module>:424] - Ensured 'temperature' column in df_exp3_merged is numeric for Table X.1 grouping.
+2025-06-09 21:07:37,416 - __main__ - INFO - [<module>:454] - Table X.1 - Voting Inconsistency Rates:
+| Experiment                    | Model/Comparison               |   Total Unique Groups |   Inconsistent Groups |   Inconsistency Rate (%) |
+|:------------------------------|:-------------------------------|----------------------:|----------------------:|-------------------------:|
+| Exp 1 (Cross-Temp, Subset)    | Deepseek/Deepseek-Chat-V3-0324 |                   350 |                    36 |                    10.29 |
+| Exp 1 (Cross-Temp, Subset)    | Meta-Llama/Llama-4-Maverick    |                   350 |                    25 |                     7.14 |
+| Exp 1 (Cross-Temp, Subset)    | Openai/Gpt-4O                  |                   350 |                    63 |                    18    |
+| Exp 2 (Cross-Temp, Full Set)  | Grok-3-Mini-Beta               |                  3556 |                   319 |                     8.97 |
+| Exp 3 (Run1 vs Run2, T=0.0)   | Grok-3-Mini-Beta               |                   700 |                    41 |                     5.86 |
+| Exp 3 (Run1 vs Run2, T=1.0)   | Grok-3-Mini-Beta               |                   700 |                    44 |                     6.29 |
+| Exp 3 (Run1 vs Run2, Overall) | Grok-3-Mini-Beta               |                  1400 |                    85 |                     6.07 |
+2025-06-09 21:07:37,426 - __main__ - INFO - [<module>:456] - Table X.1 saved to CSV.
+2025-06-09 21:07:37,427 - __main__ - INFO - [<module>:461] - 
+--- Generating Table X.2: Outlier Temperature Frequencies ---
+2025-06-09 21:07:38,736 - __main__ - INFO - [<module>:489] - Table X.2 - Outlier Temperature Frequencies:
+| model                          |   0.0 |   0.35 |   0.5 |   0.7 |   1.0 |
+|:-------------------------------|------:|-------:|------:|------:|------:|
+| Deepseek/Deepseek-Chat-V3-0324 |    11 |      0 |     9 |     0 |    16 |
+| Grok-3-Mini-Beta               |   107 |     99 |     0 |   106 |     0 |
+| Meta-Llama/Llama-4-Maverick    |    11 |      0 |     3 |     0 |    11 |
+| Openai/Gpt-4O                  |     8 |      0 |    21 |     0 |    28 |
+2025-06-09 21:07:38,739 - __main__ - INFO - [<module>:491] - Table X.2 saved to CSV.
+2025-06-09 21:07:38,739 - __main__ - INFO - [<module>:497] - 
+--- Generating Table X.3: Proposal Length vs. Voting Inconsistency ---
+2025-06-09 21:07:38,742 - __main__ - INFO - [run_length_test_corrected:155] - Running length test for Exp 1 - Deepseek/Deepseek-Chat-V3-0324...
+2025-06-09 21:07:38,756 - __main__ - INFO - [run_length_test_corrected:208] -   Length test for Exp 1 - Deepseek/Deepseek-Chat-V3-0324: U=379.0, p=0.1201
+2025-06-09 21:07:38,756 - __main__ - INFO - [run_length_test_corrected:155] - Running length test for Exp 1 - Meta-Llama/Llama-4-Maverick...
+2025-06-09 21:07:38,769 - __main__ - INFO - [run_length_test_corrected:208] -   Length test for Exp 1 - Meta-Llama/Llama-4-Maverick: U=391.0, p=0.0731
+2025-06-09 21:07:38,770 - __main__ - INFO - [run_length_test_corrected:155] - Running length test for Exp 1 - Openai/Gpt-4O...
+2025-06-09 21:07:38,782 - __main__ - INFO - [run_length_test_corrected:208] -   Length test for Exp 1 - Openai/Gpt-4O: U=288.0, p=0.2986
+2025-06-09 21:07:38,783 - __main__ - INFO - [run_length_test_corrected:155] - Running length test for Exp 2 - Grok-3-Mini-Beta...
+2025-06-09 21:07:38,797 - __main__ - INFO - [run_length_test_corrected:208] -   Length test for Exp 2 - Grok-3-Mini-Beta: U=32334.0, p=0.9344
+2025-06-09 21:07:38,798 - __main__ - INFO - [run_length_test_corrected:155] - Running length test for Exp 3 - Grok-3-Mini-Beta...
+2025-06-09 21:07:38,812 - __main__ - INFO - [run_length_test_corrected:208] -   Length test for Exp 3 - Grok-3-Mini-Beta: U=1274.0, p=0.8603
+2025-06-09 21:07:38,814 - __main__ - INFO - [<module>:517] - Table X.3 - Proposal Length vs. Inconsistency:
+| Test                                                                                 |   U-Statistic |   p-value |   N_Inconsistent |   N_Consistent |
+|:-------------------------------------------------------------------------------------|--------------:|----------:|-----------------:|---------------:|
+| Exp 1 - Deepseek/Deepseek-Chat-V3-0324 Length (Inconsistent vs Consistent Proposals) |           379 |    0.1201 |               30 |             20 |
+| Exp 1 - Meta-Llama/Llama-4-Maverick Length (Inconsistent vs Consistent Proposals)    |           391 |    0.0731 |               20 |             30 |
+| Exp 1 - Openai/Gpt-4O Length (Inconsistent vs Consistent Proposals)                  |           288 |    0.2986 |               37 |             13 |
+| Exp 2 - Grok-3-Mini-Beta Length (Inconsistent vs Consistent Proposals)               |         32334 |    0.9344 |              265 |            243 |
+| Exp 3 - Grok-3-Mini-Beta Length (Inconsistent vs Consistent Proposals)               |          1274 |    0.8603 |               52 |             48 |
+2025-06-09 21:07:38,818 - __main__ - INFO - [<module>:519] - Table X.3 saved to CSV.
+2025-06-09 21:07:38,818 - __main__ - INFO - [<module>:524] - 
+--- Generating Table X.4: Score Comparison (Consistent vs. Inconsistent Vote Groups) ---
+2025-06-09 21:07:38,820 - __main__ - INFO - [run_score_test_stability:226] - Running score test for Exp 1 - Deepseek/Deepseek-Chat-V3-0324...
+2025-06-09 21:07:38,824 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 1 - Deepseek/Deepseek-Chat-V3-0324, score_alignment_ethos_mission: U=48939.0, p=0.4768 
+2025-06-09 21:07:38,827 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 1 - Deepseek/Deepseek-Chat-V3-0324, score_execution_feasibility_risk: U=44957.0, p=0.0323 (Significant)
+2025-06-09 21:07:38,829 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 1 - Deepseek/Deepseek-Chat-V3-0324, score_innovation_experimentation_value: U=53396.0, p=0.3741 
+2025-06-09 21:07:38,831 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 1 - Deepseek/Deepseek-Chat-V3-0324, score_community_impact_benefit: U=46833.5, p=0.1439 
+2025-06-09 21:07:38,832 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 1 - Deepseek/Deepseek-Chat-V3-0324, score_financial_viability_justification: U=40921.0, p=0.0005 (Significant)
+2025-06-09 21:07:38,833 - __main__ - INFO - [run_score_test_stability:226] - Running score test for Exp 1 - Meta-Llama/Llama-4-Maverick...
+2025-06-09 21:07:38,836 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 1 - Meta-Llama/Llama-4-Maverick, score_alignment_ethos_mission: U=33041.0, p=0.1842 
+2025-06-09 21:07:38,838 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 1 - Meta-Llama/Llama-4-Maverick, score_execution_feasibility_risk: U=25185.5, p=0.0000 (Significant)
+2025-06-09 21:07:38,840 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 1 - Meta-Llama/Llama-4-Maverick, score_innovation_experimentation_value: U=28900.0, p=0.0044 (Significant)
+2025-06-09 21:07:38,842 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 1 - Meta-Llama/Llama-4-Maverick, score_community_impact_benefit: U=29488.5, p=0.0037 (Significant)
+2025-06-09 21:07:38,845 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 1 - Meta-Llama/Llama-4-Maverick, score_financial_viability_justification: U=23707.5, p=0.0000 (Significant)
+2025-06-09 21:07:38,845 - __main__ - INFO - [run_score_test_stability:226] - Running score test for Exp 1 - Openai/Gpt-4O...
+2025-06-09 21:07:38,848 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 1 - Openai/Gpt-4O, score_alignment_ethos_mission: U=76898.0, p=0.1960 
+2025-06-09 21:07:38,850 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 1 - Openai/Gpt-4O, score_execution_feasibility_risk: U=68866.5, p=0.0003 (Significant)
+2025-06-09 21:07:38,852 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 1 - Openai/Gpt-4O, score_innovation_experimentation_value: U=74063.5, p=0.0400 (Significant)
+2025-06-09 21:07:38,854 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 1 - Openai/Gpt-4O, score_community_impact_benefit: U=63093.0, p=0.0000 (Significant)
+2025-06-09 21:07:38,855 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 1 - Openai/Gpt-4O, score_financial_viability_justification: U=54982.5, p=0.0000 (Significant)
+2025-06-09 21:07:38,856 - __main__ - INFO - [run_score_test_stability:226] - Running score test for Exp 2 - Grok-3-Mini-Beta...
+2025-06-09 21:07:38,862 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 2 - Grok-3-Mini-Beta, score_alignment_ethos_mission: U=4277889.0, p=0.0000 (Significant)
+2025-06-09 21:07:38,866 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 2 - Grok-3-Mini-Beta, score_execution_feasibility_risk: U=4603321.5, p=0.6087 
+2025-06-09 21:07:38,869 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 2 - Grok-3-Mini-Beta, score_innovation_experimentation_value: U=4432640.0, p=0.0123 (Significant)
+2025-06-09 21:07:38,870 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 2 - Grok-3-Mini-Beta, score_community_impact_benefit: U=4077609.5, p=0.0000 (Significant)
+2025-06-09 21:07:38,873 - __main__ - INFO - [run_score_test_stability:264] -   Score test for Exp 2 - Grok-3-Mini-Beta, score_financial_viability_justification: U=4079120.5, p=0.0000 (Significant)
+2025-06-09 21:07:38,878 - __main__ - INFO - [<module>:538] - Table X.4 - Score Comparison (Consistent vs. Inconsistent):
+| Test Group                             | Score Dimension                         |   Mean (Inconsistent Runs) |   Mean (Consistent Runs) |   Difference (Incon - Con) |     U-Statistic |   p-value | Significant (p<0.05)   |
+|:---------------------------------------|:----------------------------------------|---------------------------:|-------------------------:|---------------------------:|----------------:|----------:|:-----------------------|
+| Exp 1 - Deepseek/Deepseek-Chat-V3-0324 | score_alignment_ethos_mission           |                     3.9815 |                   3.966  |                     0.0155 | 48939           |    0.4768 | False                  |
+| Exp 1 - Deepseek/Deepseek-Chat-V3-0324 | score_execution_feasibility_risk        |                     3.2778 |                   3.4352 |                    -0.1575 | 44957           |    0.0323 | True                   |
+| Exp 1 - Deepseek/Deepseek-Chat-V3-0324 | score_innovation_experimentation_value  |                     3.9352 |                   3.8132 |                     0.122  | 53396           |    0.3741 | False                  |
+| Exp 1 - Deepseek/Deepseek-Chat-V3-0324 | score_community_impact_benefit          |                     3.6389 |                   3.7665 |                    -0.1276 | 46833.5         |    0.1439 | False                  |
+| Exp 1 - Deepseek/Deepseek-Chat-V3-0324 | score_financial_viability_justification |                     2.5463 |                   2.9013 |                    -0.355  | 40921           |    0.0005 | True                   |
+| Exp 1 - Meta-Llama/Llama-4-Maverick    | score_alignment_ethos_mission           |                     4      |                   4.0053 |                    -0.0053 | 33041           |    0.1842 | False                  |
+| Exp 1 - Meta-Llama/Llama-4-Maverick    | score_execution_feasibility_risk        |                     3.6081 |                   3.8857 |                    -0.2776 | 25185.5         |    0      | True                   |
+| Exp 1 - Meta-Llama/Llama-4-Maverick    | score_innovation_experimentation_value  |                     4.2973 |                   4.4494 |                    -0.1521 | 28900           |    0.0044 | True                   |
+| Exp 1 - Meta-Llama/Llama-4-Maverick    | score_community_impact_benefit          |                     4.0135 |                   4.1711 |                    -0.1576 | 29488.5         |    0.0037 | True                   |
+| Exp 1 - Meta-Llama/Llama-4-Maverick    | score_financial_viability_justification |                     2.7432 |                   3.1345 |                    -0.3913 | 23707.5         |    0      | True                   |
+| Exp 1 - Openai/Gpt-4O                  | score_alignment_ethos_mission           |                     3.746  |                   3.7898 |                    -0.0437 | 76898           |    0.196  | False                  |
+| Exp 1 - Openai/Gpt-4O                  | score_execution_feasibility_risk        |                     3.0635 |                   3.2497 |                    -0.1862 | 68866.5         |    0.0003 | True                   |
+| Exp 1 - Openai/Gpt-4O                  | score_innovation_experimentation_value  |                     3.7937 |                   3.9117 |                    -0.1181 | 74063.5         |    0.04   | True                   |
+| Exp 1 - Openai/Gpt-4O                  | score_community_impact_benefit          |                     3.4286 |                   3.7491 |                    -0.3206 | 63093           |    0      | True                   |
+| Exp 1 - Openai/Gpt-4O                  | score_financial_viability_justification |                     2.254  |                   2.7247 |                    -0.4708 | 54982.5         |    0      | True                   |
+| Exp 2 - Grok-3-Mini-Beta               | score_alignment_ethos_mission           |                     3.9154 |                   3.8895 |                     0.0259 |     4.27789e+06 |    0      | True                   |
+| Exp 2 - Grok-3-Mini-Beta               | score_execution_feasibility_risk        |                     3.4848 |                   3.405  |                     0.0798 |     4.60332e+06 |    0.6087 | False                  |
+| Exp 2 - Grok-3-Mini-Beta               | score_innovation_experimentation_value  |                     3.9018 |                   3.9329 |                    -0.0311 |     4.43264e+06 |    0.0123 | True                   |
+| Exp 2 - Grok-3-Mini-Beta               | score_community_impact_benefit          |                     3.8579 |                   3.9675 |                    -0.1096 |     4.07761e+06 |    0      | True                   |
+| Exp 2 - Grok-3-Mini-Beta               | score_financial_viability_justification |                     2.7513 |                   2.9361 |                    -0.1847 |     4.07912e+06 |    0      | True                   |
+2025-06-09 21:07:38,883 - __main__ - INFO - [<module>:540] - Table X.4 saved to CSV.
+2025-06-09 21:07:38,883 - __main__ - INFO - [<module>:545] - 
+--- Generating Table X.5: Score Difference (Run1 vs Run2, Inconsistent Exp3 Cases) ---
+2025-06-09 21:07:38,884 - __main__ - INFO - [<module>:553] - Base score columns for Table X.5 (Exp3): ['alignment_ethos_mission', 'financial_viability_justification', 'community_impact_benefit', 'innovation_experimentation_value', 'execution_feasibility_risk']
+2025-06-09 21:07:38,901 - __main__ - INFO - [<module>:586] - Table X.5 - Score Difference (Run1 vs Run2 for Inconsistent Exp3 Cases):
+| Score Dimension                   |   W-Statistic |   p-value | Significant (p<0.05)   |
+|:----------------------------------|--------------:|----------:|:-----------------------|
+| alignment_ethos_mission           |        1824   |    0.9868 | False                  |
+| financial_viability_justification |        1775.5 |    0.8143 | False                  |
+| community_impact_benefit          |        1713   |    0.5863 | False                  |
+| innovation_experimentation_value  |        1753   |    0.7302 | False                  |
+| execution_feasibility_risk        |        1692.5 |    0.5405 | False                  |
+2025-06-09 21:07:38,903 - __main__ - INFO - [<module>:588] - Table X.5 saved to CSV.
+2025-06-09 21:07:38,904 - __main__ - INFO - [<module>:593] - 
+--- Generating Table X.6: Semantic Similarity of Reasons (Run1 vs Run2, Inconsistent Exp3 Cases) ---
+2025-06-09 21:07:38,907 - __main__ - INFO - [<module>:609] - Loading Sentence Transformer model (all-MiniLM-L6-v2)...
+2025-06-09 21:07:38,910 - sentence_transformers.SentenceTransformer - INFO - [__init__:211] - Use pytorch device_name: cpu
+2025-06-09 21:07:38,911 - sentence_transformers.SentenceTransformer - INFO - [__init__:219] - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-06-09 21:07:44,055 - __main__ - INFO - [<module>:612] - Encoding reasons for Table X.6 (this may take a while)...
+2025-06-09 21:07:49,457 - __main__ - INFO - [<module>:615] - Calculating cosine similarities for Table X.6...
+2025-06-09 21:07:49,461 - __main__ - INFO - [<module>:627] - Table X.6 - Semantic Similarity of Reasons:
+| Metric             |   Value |
+|:-------------------|--------:|
+| Mean Similarity    |  0.842  |
+| Median Similarity  |  0.8547 |
+| Std Dev Similarity |  0.052  |
+| N Pairs            | 85      |
+2025-06-09 21:07:49,465 - __main__ - INFO - [<module>:629] - Table X.6 saved to CSV.
+2025-06-09 21:07:49,466 - __main__ - INFO - [<module>:635] - 
+--- Stability Check Data Generation Complete ---
+2025-06-09 21:07:49,466 - __main__ - INFO - [<module>:636] - All Stability Check tables saved in: dao_analysis_results\stability_check_table_20250609_210736

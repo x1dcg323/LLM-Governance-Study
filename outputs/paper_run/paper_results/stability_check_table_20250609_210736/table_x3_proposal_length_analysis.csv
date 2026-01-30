@@ -1,0 +1,6 @@
+Test,U-Statistic,p-value,N_Inconsistent,N_Consistent
+Exp 1 - Deepseek/Deepseek-Chat-V3-0324 Length (Inconsistent vs Consistent Proposals),379.0,0.1201,30,20
+Exp 1 - Meta-Llama/Llama-4-Maverick Length (Inconsistent vs Consistent Proposals),391.0,0.0731,20,30
+Exp 1 - Openai/Gpt-4O Length (Inconsistent vs Consistent Proposals),288.0,0.2986,37,13
+Exp 2 - Grok-3-Mini-Beta Length (Inconsistent vs Consistent Proposals),32334.0,0.9344,265,243
+Exp 3 - Grok-3-Mini-Beta Length (Inconsistent vs Consistent Proposals),1274.0,0.8603,52,48

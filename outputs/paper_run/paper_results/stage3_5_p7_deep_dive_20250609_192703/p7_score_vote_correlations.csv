@@ -1,0 +1,7 @@
+,correlation_rho,p_value
+score_financial_viability_justification,0.8820464115083594,0.0
+avg_score,0.7959959582107184,0.0
+score_community_impact_benefit,0.5684141828019366,1.304534079517405e-256
+score_execution_feasibility_risk,0.5071429334671907,5.085172206360399e-196
+score_alignment_ethos_mission,0.4330361842868652,1.584080507841519e-137
+score_innovation_experimentation_value,0.35350101535416895,4.212463424093936e-89

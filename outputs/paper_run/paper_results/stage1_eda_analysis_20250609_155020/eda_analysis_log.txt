@@ -1,0 +1,423 @@
+2025-06-09 15:50:20,770 - __main__ - INFO - --- Exploratory Data Analysis (EDA) Script Started ---
+2025-06-09 15:50:20,770 - __main__ - INFO - Analysis results will be saved to: dao_analysis_results\eda_analysis_20250609_155020/
+2025-06-09 15:50:20,770 - __main__ - INFO - Console output is being logged to: dao_analysis_results\eda_analysis_20250609_155020\eda_analysis_log.txt
+2025-06-09 15:50:20,771 - __main__ - INFO - Loading preprocessed data from: analysis_dataset_processed.parquet
+2025-06-09 15:50:20,943 - __main__ - INFO - Successfully loaded preprocessed dataset. Shape: (21336, 85)
+2025-06-09 15:50:20,944 - __main__ - INFO - Columns in loaded dataset: ['proposal_id', 'persona', 'model', 'temperature', 'top_p', 'include_entity_context', 'task_id', 'vote', 'reason', 'proposer', 'proposer_ens', 'is_kol_proposer', 'state', 'real_outcome', 'desc_length', 'new_category', 'for_votes', 'against_votes', 'abstain_votes', 'total_votes', 'quorum_votes', 'unique_voters_count', 'participation_rate', 'total_supply', 'start_block', 'end_block', 'canceled', 'vetoed', 'executed', 'tx_count', 'unique_targets', 'unique_signatures', 'has_eth_transfer', 'has_weth_interaction', 'has_approve', 'has_create_stream', 'total_value_eth', 'avg_auction_price_eth', 'avg_auction_price_usdc', 'td_current_block', 'td_current_timestamp', 'td_current_date', 'td_current_eth_balance', 'td_current_steth_balance', 'td_current_reth_balance', 'td_current_wsteth_balance', 'td_current_usdc_balance', 'td_current_eth_usdc_price', 'td_current_usdc_in_eth', 'td_current_total_eth_value', 'td_current_total_usdc_value', 'td_change90d_from_block', 'td_change90d_to_block', 'td_change90d_block_difference', 'td_change90d_from_eth_usdc_price', 'td_change90d_to_eth_usdc_price', 'td_change90d_eth_usdc_price_change', 'td_change90d_eth_usdc_price_change_pct', 'td_change90d_eth_balance_change', 'td_change90d_eth_balance_change_pct', 'td_change90d_total_eth_value_change', 'td_change90d_total_eth_value_change_pct', 'td_change90d_total_usdc_value_change', 'td_change90d_total_usdc_value_change_pct', 'td_change1y_from_block', 'td_change1y_to_block', 'td_change1y_block_difference', 'td_change1y_from_eth_usdc_price', 'td_change1y_to_eth_usdc_price', 'td_change1y_eth_usdc_price_change', 'td_change1y_eth_usdc_price_change_pct', 'td_change1y_eth_balance_change', 'td_change1y_eth_balance_change_pct', 'td_change1y_total_eth_value_change', 'td_change1y_total_eth_value_change_pct', 'td_change1y_total_usdc_value_change', 'td_change1y_total_usdc_value_change_pct', 'score_alignment_ethos_mission', 'score_financial_viability_justification', 'score_community_impact_benefit', 'score_innovation_experimentation_value', 'score_execution_feasibility_risk', 'agreement_numeric', 'avg_score', 'eth_request_pct']
+2025-06-09 15:50:20,945 - __main__ - INFO - Ensuring correct dtypes for categorical columns: ['vote', 'persona', 'model', 'real_outcome', 'state', 'new_category']
+2025-06-09 15:50:20,949 - __main__ - INFO - ======================================================================
+2025-06-09 15:50:20,950 - __main__ - INFO - Dataset Basic Information (from preprocessed data)
+2025-06-09 15:50:20,950 - __main__ - INFO - ======================================================================
+2025-06-09 15:50:20,950 - __main__ - INFO - Dataset size: (21336, 85)
+2025-06-09 15:50:20,951 - __main__ - INFO - Number of unique proposals: 508
+2025-06-09 15:50:20,952 - __main__ - INFO - Number of unique models: 6
+2025-06-09 15:50:20,952 - __main__ - INFO - Models: anthropic/claude-3.7-sonnet, deepseek/deepseek-chat-v3-0324, meta-llama/llama-4-maverick, openai/gpt-4o, x-ai/grok-3-beta, x-ai/grok-3-mini-beta
+2025-06-09 15:50:20,953 - __main__ - INFO - Number of unique personas: 7
+2025-06-09 15:50:20,953 - __main__ - INFO - Personas: P1_Fiscal_Conservative, P2_Community_Growth, P3_Ordinary_Member, P4_Decentralization_Maximalist, P5_Innovator_Experimenter, P6_Chain_of_Thought, P7_Rational_AI_Governor
+2025-06-09 15:50:20,953 - __main__ - INFO - 
+======================================================================
+2025-06-09 15:50:20,953 - __main__ - INFO - Data Integrity Check (on preprocessed data)
+2025-06-09 15:50:20,954 - __main__ - INFO - ======================================================================
+2025-06-09 15:50:20,954 - __main__ - INFO - 
+Data types of loaded preprocessed data:
+2025-06-09 15:50:20,957 - __main__ - INFO - 
+                                               Data Type
+proposal_id                                       object
+persona                                         category
+model                                           category
+temperature                                      float64
+top_p                                            float64
+include_entity_context                              bool
+task_id                                           object
+vote                                            category
+reason                                            object
+proposer                                          object
+proposer_ens                                      object
+is_kol_proposer                                  boolean
+state                                           category
+real_outcome                                    category
+desc_length                                        int64
+new_category                                    category
+for_votes                                          int64
+against_votes                                      int64
+abstain_votes                                      int64
+total_votes                                        int64
+quorum_votes                                       int64
+unique_voters_count                                int64
+participation_rate                               float64
+total_supply                                       int64
+start_block                                        int64
+end_block                                          int64
+canceled                                         boolean
+vetoed                                           boolean
+executed                                         boolean
+tx_count                                           int64
+unique_targets                                     int64
+unique_signatures                                  int64
+has_eth_transfer                                 boolean
+has_weth_interaction                             boolean
+has_approve                                      boolean
+has_create_stream                                boolean
+total_value_eth                                  float64
+avg_auction_price_eth                            float64
+avg_auction_price_usdc                           float64
+td_current_block                                   int64
+td_current_timestamp                      datetime64[ns]
+td_current_date                           datetime64[ns]
+td_current_eth_balance                           float64
+td_current_steth_balance                         float64
+td_current_reth_balance                          float64
+td_current_wsteth_balance                        float64
+td_current_usdc_balance                          float64
+td_current_eth_usdc_price                        float64
+td_current_usdc_in_eth                           float64
+td_current_total_eth_value                       float64
+td_current_total_usdc_value                      float64
+td_change90d_from_block                            int64
+td_change90d_to_block                              int64
+td_change90d_block_difference                      int64
+td_change90d_from_eth_usdc_price                 float64
+td_change90d_to_eth_usdc_price                   float64
+td_change90d_eth_usdc_price_change               float64
+td_change90d_eth_usdc_price_change_pct           float64
+td_change90d_eth_balance_change                  float64
+td_change90d_eth_balance_change_pct              float64
+td_change90d_total_eth_value_change              float64
+td_change90d_total_eth_value_change_pct          float64
+td_change90d_total_usdc_value_change             float64
+td_change90d_total_usdc_value_change_pct         float64
+td_change1y_from_block                             int64
+td_change1y_to_block                               int64
+td_change1y_block_difference                       int64
+td_change1y_from_eth_usdc_price                  float64
+td_change1y_to_eth_usdc_price                    float64
+td_change1y_eth_usdc_price_change                float64
+td_change1y_eth_usdc_price_change_pct            float64
+td_change1y_eth_balance_change                   float64
+td_change1y_eth_balance_change_pct               float64
+td_change1y_total_eth_value_change               float64
+td_change1y_total_eth_value_change_pct           float64
+td_change1y_total_usdc_value_change              float64
+td_change1y_total_usdc_value_change_pct          float64
+score_alignment_ethos_mission                    float64
+score_financial_viability_justification          float64
+score_community_impact_benefit                   float64
+score_innovation_experimentation_value           float64
+score_execution_feasibility_risk                 float64
+agreement_numeric                                float64
+avg_score                                        float64
+eth_request_pct                                  float64
+2025-06-09 15:50:20,957 - __main__ - INFO - 
+Missing value statistics (from preprocessed data):
+2025-06-09 15:50:20,965 - __main__ - INFO - Columns with missing values:
+                   Missing Count  Missing Percentage (%)
+agreement_numeric            467                    2.19
+2025-06-09 15:50:20,969 - __main__ - INFO - Missing value report saved to: dao_analysis_results\eda_analysis_20250609_155020\eda_missing_values_in_processed_data.csv
+2025-06-09 15:50:20,969 - __main__ - INFO - 
+Value distributions for key categorical columns:
+2025-06-09 15:50:20,969 - __main__ - INFO - 
+Distribution for 'vote':
+2025-06-09 15:50:20,970 - __main__ - INFO - 
+vote
+For        13866
+Against     7003
+Abstain      467
+2025-06-09 15:50:20,971 - __main__ - INFO - Distribution for 'vote' saved to CSV.
+2025-06-09 15:50:21,412 - __main__ - INFO - Plot for 'vote' distribution saved.
+2025-06-09 15:50:21,412 - __main__ - INFO - 
+Distribution for 'persona':
+2025-06-09 15:50:21,414 - __main__ - INFO - 
+persona
+P1_Fiscal_Conservative            3048
+P2_Community_Growth               3048
+P3_Ordinary_Member                3048
+P4_Decentralization_Maximalist    3048
+P5_Innovator_Experimenter         3048
+P6_Chain_of_Thought               3048
+P7_Rational_AI_Governor           3048
+2025-06-09 15:50:21,416 - __main__ - INFO - Distribution for 'persona' saved to CSV.
+2025-06-09 15:50:21,725 - __main__ - INFO - Plot for 'persona' distribution saved.
+2025-06-09 15:50:21,725 - __main__ - INFO - 
+Distribution for 'model':
+2025-06-09 15:50:21,727 - __main__ - INFO - 
+model
+anthropic/claude-3.7-sonnet       3556
+deepseek/deepseek-chat-v3-0324    3556
+meta-llama/llama-4-maverick       3556
+openai/gpt-4o                     3556
+x-ai/grok-3-beta                  3556
+x-ai/grok-3-mini-beta             3556
+2025-06-09 15:50:21,728 - __main__ - INFO - Distribution for 'model' saved to CSV.
+2025-06-09 15:50:22,033 - __main__ - INFO - Plot for 'model' distribution saved.
+2025-06-09 15:50:22,033 - __main__ - INFO - 
+Distribution for 'real_outcome':
+2025-06-09 15:50:22,034 - __main__ - INFO - 
+real_outcome
+Passed    13944
+Failed     7392
+2025-06-09 15:50:22,036 - __main__ - INFO - Distribution for 'real_outcome' saved to CSV.
+2025-06-09 15:50:22,302 - __main__ - INFO - Plot for 'real_outcome' distribution saved.
+2025-06-09 15:50:22,302 - __main__ - INFO - 
+Distribution for 'state':
+2025-06-09 15:50:22,303 - __main__ - INFO - 
+state
+Executed    13944
+Defeated     7392
+2025-06-09 15:50:22,305 - __main__ - INFO - Distribution for 'state' saved to CSV.
+2025-06-09 15:50:22,579 - __main__ - INFO - Plot for 'state' distribution saved.
+2025-06-09 15:50:22,579 - __main__ - INFO - 
+Distribution for 'new_category':
+2025-06-09 15:50:22,581 - __main__ - INFO - 
+new_category
+Funding Request - Software & Digital Infrastructure    4662
+Funding Request - Events & Activations                 3990
+Funding Request - Media & Content Creation             3234
+Funding Request - Public Goods & Social Impact         2268
+Funding Request - Community Building & Support         1806
+Funding Request - Physical Goods & Merch               1512
+Meta-Governance - Protocol & Rules                     1512
+Funding Request - Marketing & Brand Building           1218
+Meta-Governance - Treasury & Finance                   1050
+Other                                                    84
+2025-06-09 15:50:22,582 - __main__ - INFO - Distribution for 'new_category' saved to CSV.
+2025-06-09 15:50:22,931 - __main__ - INFO - Plot for 'new_category' distribution saved.
+2025-06-09 15:50:22,932 - __main__ - INFO - 
+Score range verification (expected 1-5):
+2025-06-09 15:50:22,933 - __main__ - INFO - All score columns successfully verified to be within [1,5] or NaN.
+2025-06-09 15:50:22,934 - __main__ - INFO - Verified score ranges:
+score_alignment_ethos_mission              (1.0, 5.0)
+score_financial_viability_justification    (1.0, 5.0)
+score_community_impact_benefit             (1.0, 5.0)
+score_innovation_experimentation_value     (1.0, 5.0)
+score_execution_feasibility_risk           (1.0, 5.0)
+2025-06-09 15:50:22,935 - __main__ - INFO - 
+Checking for potential inconsistencies between LLM's avg_score and LLM's vote:
+2025-06-09 15:50:22,941 - __main__ - WARNING - Found 20 rows with potentially inconsistent avg_score and vote.
+2025-06-09 15:50:22,942 - __main__ - WARNING - This represents 0.09% of the data.
+2025-06-09 15:50:22,946 - __main__ - INFO - Details of score-vote inconsistencies saved to CSV.
+2025-06-09 15:50:22,946 - __main__ - INFO - 
+======================================================================
+2025-06-09 15:50:22,946 - __main__ - INFO - Basic Descriptive Statistics
+2025-06-09 15:50:22,946 - __main__ - INFO - ======================================================================
+2025-06-09 15:50:22,947 - __main__ - INFO - 
+Overall LLM vote distribution (%):
+vote
+For        64.988751
+Against    32.822460
+Abstain     2.188789
+2025-06-09 15:50:23,423 - __main__ - INFO - Plot for vote distribution by model saved.
+2025-06-09 15:50:23,433 - __main__ - INFO - [DEBUG] vote_by_persona_df.shape = (7, 3), empty = False
+2025-06-09 15:50:23,847 - __main__ - INFO - ✅ Figure 1 saved to: dao_analysis_results\eda_analysis_20250609_155020\figure1_vote_distribution_by_persona.png
+2025-06-09 15:50:23,847 - __main__ - INFO - 
+Score dimension statistics (from processed data):
+2025-06-09 15:50:23,857 - __main__ - INFO - 
+                                           count      mean       std  min  25%  50%  75%  max        CV
+score_alignment_ethos_mission            21336.0  3.957443  0.886462  1.0  4.0  4.0  5.0  5.0  0.223999
+score_financial_viability_justification  21336.0  2.877578  0.917099  1.0  2.0  3.0  3.0  5.0  0.318705
+score_community_impact_benefit           21336.0  3.840645  0.833508  1.0  3.0  4.0  4.0  5.0  0.217023
+score_innovation_experimentation_value   21336.0  3.896372  1.028123  1.0  3.0  4.0  5.0  5.0  0.263867
+score_execution_feasibility_risk         21336.0  3.479096  0.834590  1.0  3.0  4.0  4.0  5.0  0.239887
+2025-06-09 15:50:23,858 - __main__ - INFO - 
+Real proposal outcome distribution:
+2025-06-09 15:50:23,859 - __main__ - INFO - 
+real_outcome
+Passed    65.354331
+Failed    34.645669
+2025-06-09 15:50:23,860 - __main__ - INFO - 
+LLM vote agreement with real outcomes (using precalculated 'agreement_numeric'):
+2025-06-09 15:50:23,866 - __main__ - INFO - Overall agreement rate (excluding Abstain & non-binary real_outcomes): 59.42% (N=20869)
+2025-06-09 15:50:23,872 - __main__ - INFO - 
+Agreement rate by model (%):
+                                Agreement Rate (%)     N
+model                                                   
+meta-llama/llama-4-maverick              63.548102  3399
+anthropic/claude-3.7-sonnet              60.609481  3544
+deepseek/deepseek-chat-v3-0324           59.649619  3539
+openai/gpt-4o                            58.295282  3285
+x-ai/grok-3-mini-beta                    57.839820  3546
+x-ai/grok-3-beta                         56.692913  3556
+2025-06-09 15:50:24,315 - __main__ - INFO - 
+Agreement rate by persona (%):
+                                Agreement Rate (%)     N
+persona                                                 
+P3_Ordinary_Member                       65.994624  2976
+P6_Chain_of_Thought                      65.503356  2980
+P2_Community_Growth                      65.029861  3014
+P5_Innovator_Experimenter                64.756258  3036
+P7_Rational_AI_Governor                  62.937063  3003
+P1_Fiscal_Conservative                   46.380326  2887
+P4_Decentralization_Maximalist           44.735957  2973
+2025-06-09 15:50:25,103 - __main__ - INFO - 
+Agreement rate by model-persona combination (%):
+persona                         P1_Fiscal_Conservative  P2_Community_Growth  P3_Ordinary_Member  P4_Decentralization_Maximalist  P5_Innovator_Experimenter  P6_Chain_of_Thought  P7_Rational_AI_Governor
+model                                                                                                                                                                                                   
+anthropic/claude-3.7-sonnet                  46.745562            66.534653           67.455621                       42.544732                  64.497041            68.244576                68.110236
+deepseek/deepseek-chat-v3-0324               52.182540            64.624506           66.535433                       42.687747                  65.217391            64.031621                62.226640
+meta-llama/llama-4-maverick                  61.596010            65.674603           65.600000                       55.625000                  65.069860            65.544554                64.960630
+openai/gpt-4o                                40.130152            63.636364           66.444444                       42.521368                  64.624506            65.625000                64.743590
+x-ai/grok-3-beta                             37.992126            64.566929           64.763780                       42.322835                  64.763780            66.141732                56.299213
+x-ai/grok-3-mini-beta                        42.292490            65.088757           65.208748                       43.110236                  64.370079            63.438735                61.417323
+2025-06-09 15:50:26,727 - __main__ - INFO - 
+======================================================================
+2025-06-09 15:50:26,727 - __main__ - INFO - Dataset Representativeness Assessment
+2025-06-09 15:50:26,728 - __main__ - INFO - ======================================================================
+2025-06-09 15:50:26,744 - __main__ - INFO - 
+Proposal count by month:
+year_month
+2021-08     2
+2021-09     6
+2021-10     6
+2021-11     6
+2021-12     5
+2022-01     3
+2022-02     3
+2022-03     6
+2022-04    18
+2022-05    10
+2022-06     9
+2022-07    18
+2022-08     8
+2022-09    14
+2022-10    10
+2022-11    10
+2022-12    10
+2023-01    15
+2023-02    14
+2023-03    14
+2023-04    11
+2023-05    16
+2023-06    15
+2023-07    17
+2023-08     3
+2023-09    19
+2023-10    21
+2023-11    15
+2023-12    18
+2024-01    12
+2024-02     9
+2024-03    11
+2024-04     7
+2024-05    10
+2024-06    10
+2024-07    12
+2024-08    20
+2024-09    16
+2024-10    17
+2024-11    13
+2024-12    12
+2025-01    16
+2025-02    16
+2025-03     5
+Freq: M
+2025-06-09 15:50:26,750 - __main__ - INFO - 
+Proposal category distribution (unique proposals per category):
+new_category
+Funding Request - Software & Digital Infrastructure    111
+Funding Request - Events & Activations                  95
+Funding Request - Media & Content Creation              77
+Funding Request - Public Goods & Social Impact          54
+Funding Request - Community Building & Support          43
+Funding Request - Physical Goods & Merch                36
+Meta-Governance - Protocol & Rules                      36
+Funding Request - Marketing & Brand Building            29
+Meta-Governance - Treasury & Finance                    25
+Other                                                    2
+2025-06-09 15:50:26,768 - __main__ - INFO - 
+Model-persona combination distribution (simulation runs):
+persona                         P1_Fiscal_Conservative  P2_Community_Growth  P3_Ordinary_Member  P4_Decentralization_Maximalist  P5_Innovator_Experimenter  P6_Chain_of_Thought  P7_Rational_AI_Governor
+model                                                                                                                                                                                                   
+anthropic/claude-3.7-sonnet                        508                  508                 508                             508                        508                  508                      508
+deepseek/deepseek-chat-v3-0324                     508                  508                 508                             508                        508                  508                      508
+meta-llama/llama-4-maverick                        508                  508                 508                             508                        508                  508                      508
+openai/gpt-4o                                      508                  508                 508                             508                        508                  508                      508
+x-ai/grok-3-beta                                   508                  508                 508                             508                        508                  508                      508
+x-ai/grok-3-mini-beta                              508                  508                 508                             508                        508                  508                      508
+2025-06-09 15:50:26,776 - __main__ - INFO - 
+ETH request amount statistics:
+count    21336.000000
+mean       116.693276
+std        401.953565
+min          0.000000
+25%          0.000000
+50%         20.007000
+75%         97.557038
+90%        225.150000
+95%        490.500000
+99%       1809.787115
+max       5000.000000
+2025-06-09 15:50:26,779 - __main__ - INFO - 
+======================================================================
+2025-06-09 15:50:26,779 - __main__ - INFO - Initial Data Insights (using processed data)
+2025-06-09 15:50:26,779 - __main__ - INFO - ======================================================================
+2025-06-09 15:50:26,807 - __main__ - INFO - 
+Voting pattern correlation between models (based on mean persona vote per proposal):
+model                           anthropic/claude-3.7-sonnet  deepseek/deepseek-chat-v3-0324  meta-llama/llama-4-maverick  openai/gpt-4o  x-ai/grok-3-beta  x-ai/grok-3-mini-beta
+model                                                                                                                                                                           
+anthropic/claude-3.7-sonnet                        1.000000                        0.757510                     0.594937       0.770708          0.758942               0.760956
+deepseek/deepseek-chat-v3-0324                     0.757510                        1.000000                     0.540393       0.857348          0.833178               0.812394
+meta-llama/llama-4-maverick                        0.594937                        0.540393                     1.000000       0.582864          0.539191               0.487516
+openai/gpt-4o                                      0.770708                        0.857348                     0.582864       1.000000          0.795997               0.824859
+x-ai/grok-3-beta                                   0.758942                        0.833178                     0.539191       0.795997          1.000000               0.780666
+x-ai/grok-3-mini-beta                              0.760956                        0.812394                     0.487516       0.824859          0.780666               1.000000
+2025-06-09 15:50:26,816 - __main__ - INFO - 
+Average scores by model across dimensions:
+                                score_alignment_ethos_mission  score_financial_viability_justification  score_community_impact_benefit  score_innovation_experimentation_value  score_execution_feasibility_risk
+model                                                                                                                                                                                                           
+anthropic/claude-3.7-sonnet                          3.898200                                 2.976097                        3.708661                                3.570866                          3.660574
+deepseek/deepseek-chat-v3-0324                       4.003375                                 2.939820                        3.867267                                3.815804                          3.463723
+meta-llama/llama-4-maverick                          4.020529                                 3.131327                        4.161136                                4.408043                          3.870079
+openai/gpt-4o                                        3.798088                                 2.709505                        3.733971                                3.893138                          3.258999
+x-ai/grok-3-beta                                     4.138639                                 2.552587                        3.566929                                3.716535                          3.187289
+x-ai/grok-3-mini-beta                                3.885827                                 2.956130                        4.005906                                3.973847                          3.433915
+2025-06-09 15:50:26,825 - __main__ - INFO - 
+Average scores by persona across dimensions:
+                                score_alignment_ethos_mission  score_financial_viability_justification  score_community_impact_benefit  score_innovation_experimentation_value  score_execution_feasibility_risk
+persona                                                                                                                                                                                                         
+P1_Fiscal_Conservative                               3.515092                                 2.289042                        3.243438                                3.352690                          3.256890
+P2_Community_Growth                                  4.526247                                 3.452428                        4.549541                                4.189961                          3.985564
+P3_Ordinary_Member                                   4.367126                                 3.239501                        4.106299                                4.197507                          3.813976
+P4_Decentralization_Maximalist                       2.752297                                 2.278871                        3.165354                                3.058727                          2.586286
+P5_Innovator_Experimenter                            4.289698                                 3.274934                        4.191929                                4.733596                          3.770013
+P6_Chain_of_Thought                                  4.217520                                 2.885499                        3.927165                                3.954396                          3.536417
+P7_Rational_AI_Governor                              4.034121                                 2.722769                        3.700787                                3.787730                          3.404528
+2025-06-09 15:50:26,841 - __main__ - INFO - 
+Persona-vote relationship (crosstab):
+vote                            Abstain  Against   For
+persona                                               
+P1_Fiscal_Conservative              161     2199   688
+P2_Community_Growth                  34      110  2904
+P3_Ordinary_Member                   72      237  2739
+P4_Decentralization_Maximalist       75     2209   764
+P5_Innovator_Experimenter            12       25  3011
+P6_Chain_of_Thought                  68      898  2082
+P7_Rational_AI_Governor              45     1325  1678
+2025-06-09 15:50:26,844 - __main__ - INFO - Chi-square test for persona-vote relationship: chi2=8439.54, p=0, dof=12
+2025-06-09 15:51:13,865 - __main__ - INFO - 
+Average reasoning character length by model-persona combination:
+persona                         P1_Fiscal_Conservative  P2_Community_Growth  P3_Ordinary_Member  P4_Decentralization_Maximalist  P5_Innovator_Experimenter  P6_Chain_of_Thought  P7_Rational_AI_Governor
+model                                                                                                                                                                                                   
+anthropic/claude-3.7-sonnet                1784.791339          1953.708661         1398.437008                     1845.021654                1889.970472          3372.622047              2765.198819
+deepseek/deepseek-chat-v3-0324              930.883858           998.641732          710.342520                      954.366142                 984.314961          1428.149606              1034.625984
+meta-llama/llama-4-maverick                1306.958661          1135.942913          822.716535                     1277.039370                1096.850394          1742.082677              1453.885827
+openai/gpt-4o                              1148.206693          1178.468504         1022.023622                     1203.872047                1168.208661          1617.049213              1233.637795
+x-ai/grok-3-beta                           3107.816929          3521.653543         2501.106299                     2768.122047                2806.568898          3567.271654              5605.200787
+x-ai/grok-3-mini-beta                      2340.242126          2153.602362         1338.862205                     2201.529528                2032.344488          2519.553150              2586.639764
+2025-06-09 15:51:13,874 - __main__ - INFO - 
+Reasoning word count stats by persona:
+                                      mean  median         std
+persona                                                       
+P1_Fiscal_Conservative          302.075787   262.0  143.414226
+P2_Community_Growth             307.623688   250.5  171.231240
+P3_Ordinary_Member              238.069226   200.0  128.870823
+P4_Decentralization_Maximalist  269.541995   245.0  114.057331
+P5_Innovator_Experimenter       276.237861   241.5  123.557237
+P6_Chain_of_Thought             392.321850   347.0  149.494614
+P7_Rational_AI_Governor         418.143701   337.5  290.737650
+2025-06-09 15:51:13,876 - __main__ - INFO - 
+======================================================================
+2025-06-09 15:51:13,876 - __main__ - INFO - Exploratory Data Analysis Summary
+2025-06-09 15:51:13,877 - __main__ - INFO - ======================================================================
+2025-06-09 15:51:13,877 - __main__ - INFO - 1. Overall LLM-Reality Agreement Rate (for comparable cases): 59.42%
+2025-06-09 15:51:13,877 - __main__ - INFO - Generated 11 visualization charts and 26 CSV files in dao_analysis_results\eda_analysis_20250609_155020/ directory.
+2025-06-09 15:51:13,878 - __main__ - INFO - EDA Script Finished. All outputs in: dao_analysis_results\eda_analysis_20250609_155020/
+2025-06-09 15:51:13,878 - __main__ - INFO - Full console output logged to: dao_analysis_results\eda_analysis_20250609_155020\eda_analysis_log.txt

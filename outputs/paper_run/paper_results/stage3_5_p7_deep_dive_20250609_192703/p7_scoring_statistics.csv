@@ -1,0 +1,6 @@
+,mean,median,std,min,max
+score_alignment_ethos_mission,4.034120734908137,4.0,0.5590944679383584,2.0,5.0
+score_financial_viability_justification,2.722769028871391,3.0,0.8594614881930499,1.0,5.0
+score_community_impact_benefit,3.7007874015748032,4.0,0.6529622762781,1.0,5.0
+score_innovation_experimentation_value,3.7877296587926508,4.0,0.8781453083362413,1.0,5.0
+score_execution_feasibility_risk,3.404527559055118,3.0,0.7155769587409025,1.0,5.0

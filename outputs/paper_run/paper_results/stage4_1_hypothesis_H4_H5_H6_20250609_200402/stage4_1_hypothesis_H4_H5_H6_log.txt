@@ -1,0 +1,128 @@
+2025-06-09 20:04:02,059 - __main__ - INFO - [<module>:40] - --- stage4_1_hypothesis_H4_H5_H6 Script Started ---
+2025-06-09 20:04:02,059 - __main__ - INFO - [<module>:41] - Analysis results will be saved to: dao_analysis_results\stage4_1_hypothesis_H4_H5_H6_20250609_200402/
+2025-06-09 20:04:02,059 - __main__ - INFO - [<module>:42] - Console output is being logged to: dao_analysis_results\stage4_1_hypothesis_H4_H5_H6_20250609_200402\stage4_1_hypothesis_H4_H5_H6_log.txt
+2025-06-09 20:04:02,059 - __main__ - INFO - [<module>:46] - Loading preprocessed data from: analysis_dataset_processed.parquet
+2025-06-09 20:04:02,226 - __main__ - INFO - [<module>:49] - Successfully loaded preprocessed dataset. Shape: (21336, 85)
+2025-06-09 20:04:02,226 - __main__ - INFO - [<module>:50] - Input data file used: analysis_dataset_processed.parquet
+2025-06-09 20:04:02,227 - __main__ - INFO - [<module>:51] - Columns in loaded dataset: ['proposal_id', 'persona', 'model', 'temperature', 'top_p', 'include_entity_context', 'task_id', 'vote', 'reason', 'proposer', 'proposer_ens', 'is_kol_proposer', 'state', 'real_outcome', 'desc_length', 'new_category', 'for_votes', 'against_votes', 'abstain_votes', 'total_votes', 'quorum_votes', 'unique_voters_count', 'participation_rate', 'total_supply', 'start_block', 'end_block', 'canceled', 'vetoed', 'executed', 'tx_count', 'unique_targets', 'unique_signatures', 'has_eth_transfer', 'has_weth_interaction', 'has_approve', 'has_create_stream', 'total_value_eth', 'avg_auction_price_eth', 'avg_auction_price_usdc', 'td_current_block', 'td_current_timestamp', 'td_current_date', 'td_current_eth_balance', 'td_current_steth_balance', 'td_current_reth_balance', 'td_current_wsteth_balance', 'td_current_usdc_balance', 'td_current_eth_usdc_price', 'td_current_usdc_in_eth', 'td_current_total_eth_value', 'td_current_total_usdc_value', 'td_change90d_from_block', 'td_change90d_to_block', 'td_change90d_block_difference', 'td_change90d_from_eth_usdc_price', 'td_change90d_to_eth_usdc_price', 'td_change90d_eth_usdc_price_change', 'td_change90d_eth_usdc_price_change_pct', 'td_change90d_eth_balance_change', 'td_change90d_eth_balance_change_pct', 'td_change90d_total_eth_value_change', 'td_change90d_total_eth_value_change_pct', 'td_change90d_total_usdc_value_change', 'td_change90d_total_usdc_value_change_pct', 'td_change1y_from_block', 'td_change1y_to_block', 'td_change1y_block_difference', 'td_change1y_from_eth_usdc_price', 'td_change1y_to_eth_usdc_price', 'td_change1y_eth_usdc_price_change', 'td_change1y_eth_usdc_price_change_pct', 'td_change1y_eth_balance_change', 'td_change1y_eth_balance_change_pct', 'td_change1y_total_eth_value_change', 'td_change1y_total_eth_value_change_pct', 'td_change1y_total_usdc_value_change', 'td_change1y_total_usdc_value_change_pct', 'score_alignment_ethos_mission', 'score_financial_viability_justification', 'score_community_impact_benefit', 'score_innovation_experimentation_value', 'score_execution_feasibility_risk', 'agreement_numeric', 'avg_score', 'eth_request_pct']
+2025-06-09 20:04:02,227 - __main__ - INFO - [<module>:61] - Column 'model' ensured as category type.
+2025-06-09 20:04:02,228 - __main__ - INFO - [<module>:61] - Column 'persona' ensured as category type.
+2025-06-09 20:04:02,230 - __main__ - INFO - [<module>:61] - Column 'vote' ensured as category type.
+2025-06-09 20:04:02,230 - __main__ - INFO - [<module>:61] - Column 'new_category' ensured as category type.
+2025-06-09 20:04:02,232 - __main__ - INFO - [<module>:61] - Column 'real_outcome' ensured as category type.
+2025-06-09 20:04:02,233 - __main__ - INFO - [<module>:74] - 'avg_score' column ensured as numeric.
+2025-06-09 20:04:02,233 - __main__ - INFO - [<module>:90] - 'agreement_numeric' column found and ensured numeric/NaN.
+2025-06-09 20:04:02,234 - __main__ - INFO - [<module>:106] - 
+======================================================================
+2025-06-09 20:04:02,234 - __main__ - INFO - [<module>:107] - H4: Impact of Scores on LLM's Own Vote (Logistic Regression)
+2025-06-09 20:04:02,234 - __main__ - INFO - [<module>:108] - ======================================================================
+2025-06-09 20:04:02,259 - __main__ - INFO - [<module>:118] - Data prepared for H4 (LLM vote as target). Shape after filtering 'Abstain': (20869, 86)
+2025-06-09 20:04:02,259 - __main__ - INFO - [<module>:119] - Created 'vote_numeric_h4_target' (1=For, 0=Against).
+2025-06-09 20:04:02,260 - __main__ - INFO - [<module>:123] - 
+--- H4 - Model 1: avg_score predicting vote_numeric_h4_target ---
+2025-06-09 20:04:02,314 - __main__ - INFO - [<module>:129] - Logistic Regression Results (avg_score -> LLM Vote):
+                             Logit Regression Results                             
+==================================================================================
+Dep. Variable:     vote_numeric_h4_target   No. Observations:                20869
+Model:                              Logit   Df Residuals:                    20867
+Method:                               MLE   Df Model:                            1
+Date:                    Mon, 09 Jun 2025   Pseudo R-squ.:                  0.7385
+Time:                            20:04:02   Log-Likelihood:                -3482.0
+converged:                           True   LL-Null:                       -13316.
+Covariance Type:                nonrobust   LLR p-value:                     0.000
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept    -26.9608      0.443    -60.918      0.000     -27.828     -26.093
+avg_score      7.9146      0.128     62.026      0.000       7.665       8.165
+==============================================================================
+
+Possibly complete quasi-separation: A fraction 0.16 of observations can be
+perfectly predicted. This might indicate that there is complete
+quasi-separation. In this case some parameters will not be identified.
+2025-06-09 20:04:02,317 - __main__ - INFO - [<module>:133] - H4 (avg_score) model coefficients saved to CSV.
+2025-06-09 20:04:02,317 - __main__ - INFO - [<module>:136] - Conclusion (avg_score): avg_score is a statistically significant predictor of LLM's own vote (p=0). Pseudo R-sq: 0.7385
+2025-06-09 20:04:02,318 - __main__ - INFO - [<module>:148] - 
+--- H4 - Model 2: All individual scores predicting vote_numeric_h4_target ---
+2025-06-09 20:04:02,325 - __main__ - INFO - [<module>:160] - H4 (All Scores) Model Formula: vote_numeric_h4_target ~ score_alignment_ethos_mission + score_financial_viability_justification + score_community_impact_benefit + score_innovation_experimentation_value + score_execution_feasibility_risk
+2025-06-09 20:04:02,371 - __main__ - INFO - [<module>:162] - Logistic Regression Results (All Scores -> LLM Vote):
+                             Logit Regression Results                             
+==================================================================================
+Dep. Variable:     vote_numeric_h4_target   No. Observations:                20869
+Model:                              Logit   Df Residuals:                    20863
+Method:                               MLE   Df Model:                            5
+Date:                    Mon, 09 Jun 2025   Pseudo R-squ.:                  0.7948
+Time:                            20:04:02   Log-Likelihood:                -2732.8
+converged:                           True   LL-Null:                       -13316.
+Covariance Type:                nonrobust   LLR p-value:                     0.000
+===========================================================================================================
+                                              coef    std err          z      P>|z|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------------------
+Intercept                                 -28.9063      0.548    -52.776      0.000     -29.980     -27.833
+score_alignment_ethos_mission               1.6738      0.079     21.263      0.000       1.520       1.828
+score_financial_viability_justification     3.3477      0.067     49.601      0.000       3.215       3.480
+score_community_impact_benefit              0.9831      0.067     14.636      0.000       0.851       1.115
+score_innovation_experimentation_value      1.1627      0.050     23.285      0.000       1.065       1.261
+score_execution_feasibility_risk            1.8557      0.072     25.596      0.000       1.714       1.998
+===========================================================================================================
+
+Possibly complete quasi-separation: A fraction 0.24 of observations can be
+perfectly predicted. This might indicate that there is complete
+quasi-separation. In this case some parameters will not be identified.
+2025-06-09 20:04:02,374 - __main__ - INFO - [<module>:165] - H4 (All Scores) model coefficients saved to CSV.
+2025-06-09 20:04:02,374 - __main__ - INFO - [<module>:166] - Conclusion (All Scores): See P>|z| values in summary. Pseudo R-sq: 0.7948
+2025-06-09 20:04:02,375 - __main__ - INFO - [<module>:177] - 
+======================================================================
+2025-06-09 20:04:02,375 - __main__ - INFO - [<module>:178] - H5 & H6: Impact of Proposal Features & Environment on LLM-Reality Agreement
+2025-06-09 20:04:02,376 - __main__ - INFO - [<module>:179] - ======================================================================
+2025-06-09 20:04:02,398 - __main__ - INFO - [<module>:189] - Data prepared for H5/H6 (LLM-Reality Agreement as target). Shape: (20869, 85)
+2025-06-09 20:04:02,400 - __main__ - INFO - [<module>:258] - H5/H6 Multivariate Logistic Regression Formula: agreement_numeric ~ C(new_category) + total_value_eth + desc_length + td_current_eth_usdc_price + td_current_total_usdc_value + avg_auction_price_eth + td_change90d_total_usdc_value_change_pct + td_change1y_total_usdc_value_change_pct + C(model) + C(persona)
+2025-06-09 20:04:02,400 - __main__ - INFO - [<module>:284] - Actual predictor column names for dropna and variance check: ['avg_auction_price_eth', 'desc_length', 'model', 'new_category', 'persona', 'td_change1y_total_usdc_value_change_pct', 'td_change90d_total_usdc_value_change_pct', 'td_current_eth_usdc_price', 'td_current_total_usdc_value', 'total_value_eth']
+2025-06-09 20:04:02,408 - __main__ - INFO - [<module>:295] - Shape of data for H5/H6 model after dropna on target and predictors: (20869, 85)
+2025-06-09 20:04:02,534 - __main__ - INFO - [<module>:310] - H5/H6 Multivariate Logistic Regression Results (Predicting agreement_numeric):
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:      agreement_numeric   No. Observations:                20869
+Model:                          Logit   Df Residuals:                    20841
+Method:                           MLE   Df Model:                           27
+Date:                Mon, 09 Jun 2025   Pseudo R-squ.:                 0.05395
+Time:                        20:04:02   Log-Likelihood:                -13332.
+converged:                       True   LL-Null:                       -14092.
+Covariance Type:            nonrobust   LLR p-value:                3.788e-304
+==========================================================================================================================================
+                                                                             coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------------------------------------------------------------
+Intercept                                                                 -0.3446      0.098     -3.503      0.000      -0.537      -0.152
+C(new_category)[T.Funding Request - Events & Activations]                 -0.0144      0.060     -0.239      0.811      -0.132       0.103
+C(new_category)[T.Funding Request - Marketing & Brand Building]           -0.0594      0.080     -0.741      0.458      -0.216       0.098
+C(new_category)[T.Funding Request - Media & Content Creation]              0.1035      0.063      1.652      0.098      -0.019       0.226
+C(new_category)[T.Funding Request - Physical Goods & Merch]               -0.0862      0.074     -1.163      0.245      -0.232       0.059
+C(new_category)[T.Funding Request - Public Goods & Social Impact]          0.0353      0.068      0.521      0.602      -0.097       0.168
+C(new_category)[T.Funding Request - Software & Digital Infrastructure]     0.0999      0.059      1.694      0.090      -0.016       0.215
+C(new_category)[T.Meta-Governance - Protocol & Rules]                      0.6270      0.078      8.066      0.000       0.475       0.779
+C(new_category)[T.Meta-Governance - Treasury & Finance]                    0.1909      0.089      2.140      0.032       0.016       0.366
+C(new_category)[T.Other]                                                  -1.6632      0.275     -6.042      0.000      -2.203      -1.124
+C(model)[T.deepseek/deepseek-chat-v3-0324]                                -0.0418      0.050     -0.832      0.405      -0.140       0.057
+C(model)[T.meta-llama/llama-4-maverick]                                    0.1221      0.051      2.381      0.017       0.022       0.223
+C(model)[T.openai/gpt-4o]                                                 -0.1140      0.051     -2.228      0.026      -0.214      -0.014
+C(model)[T.x-ai/grok-3-beta]                                              -0.1722      0.050     -3.445      0.001      -0.270      -0.074
+C(model)[T.x-ai/grok-3-mini-beta]                                         -0.1220      0.050     -2.434      0.015      -0.220      -0.024
+C(persona)[T.P2_Community_Growth]                                          0.7827      0.055     14.340      0.000       0.676       0.890
+C(persona)[T.P3_Ordinary_Member]                                           0.8213      0.055     14.951      0.000       0.714       0.929
+C(persona)[T.P4_Decentralization_Maximalist]                              -0.0809      0.054     -1.507      0.132      -0.186       0.024
+C(persona)[T.P5_Innovator_Experimenter]                                    0.7727      0.054     14.196      0.000       0.666       0.879
+C(persona)[T.P6_Chain_of_Thought]                                          0.7973      0.055     14.544      0.000       0.690       0.905
+C(persona)[T.P7_Rational_AI_Governor]                                      0.6856      0.054     12.629      0.000       0.579       0.792
+total_value_eth                                                         -3.71e-05      4e-05     -0.927      0.354      -0.000    4.13e-05
+desc_length                                                            -1.402e-05    2.5e-06     -5.609      0.000   -1.89e-05   -9.12e-06
+td_current_eth_usdc_price                                              -3.735e-05    2.1e-05     -1.776      0.076   -7.86e-05    3.86e-06
+td_current_total_usdc_value                                              4.44e-09   1.04e-09      4.287      0.000    2.41e-09    6.47e-09
+avg_auction_price_eth                                                      0.0074      0.001     14.317      0.000       0.006       0.008
+td_change90d_total_usdc_value_change_pct                                   0.0001      0.000      1.044      0.297   -9.27e-05       0.000
+td_change1y_total_usdc_value_change_pct                                 4.061e-05      0.000      0.352      0.725      -0.000       0.000
+==========================================================================================================================================
+2025-06-09 20:04:02,535 - __main__ - INFO - [<module>:321] - 
+======================================================================
+2025-06-09 20:04:02,535 - __main__ - INFO - [<module>:322] - stage4_1_hypothesis_H4_H5_H6 Complete
+2025-06-09 20:04:02,535 - __main__ - INFO - [<module>:323] - Log and result files saved in: dao_analysis_results\stage4_1_hypothesis_H4_H5_H6_20250609_200402
+2025-06-09 20:04:02,535 - __main__ - INFO - [<module>:324] - ======================================================================

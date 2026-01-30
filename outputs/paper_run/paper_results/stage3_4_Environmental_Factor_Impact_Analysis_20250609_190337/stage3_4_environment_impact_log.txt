@@ -1,0 +1,57 @@
+2025-06-09 19:03:37,931 - INFO - Stage 3.4: Environmental Factor Impact Analysis Started
+2025-06-09 19:03:37,931 - INFO - Output directory: dao_analysis_results\stage3_4_analysis_20250609_190337
+2025-06-09 19:03:37,932 - INFO - Proposal summary path: s3_2_proposal_summary_metrics.csv
+2025-06-09 19:03:37,932 - INFO - Full dataset path: analysis_dataset_processed.parquet
+2025-06-09 19:03:37,932 - INFO - Loading data
+2025-06-09 19:03:37,936 - INFO - Loaded proposal summary data. Shape: (508, 10)
+2025-06-09 19:03:38,098 - INFO - Loaded full dataset. Shape: (21336, 85)
+2025-06-09 19:03:38,099 - INFO - Preparing features and merging data
+2025-06-09 19:03:38,099 - INFO - Available environmental features: ['td_current_date', 'td_current_eth_usdc_price', 'td_current_total_usdc_value', 'td_change90d_eth_usdc_price_change_pct', 'td_change1y_eth_usdc_price_change_pct', 'td_change90d_total_usdc_value_change_pct', 'td_change1y_total_usdc_value_change_pct', 'avg_auction_price_eth']
+2025-06-09 19:03:38,105 - INFO - Shape after merging: (508, 18)
+2025-06-09 19:03:38,108 - INFO - Dropped 0 rows with missing data. Final shape: (508, 18)
+2025-06-09 19:03:38,108 - INFO - Time Series Analysis of Agreement Rate
+2025-06-09 19:03:38,113 - INFO - Monthly agreement rates (≥3 proposals per month):
+                 mean  count       std
+year_month                            
+2021-09     84.121177      6  0.079324
+2021-10     79.036005      6  0.018939
+2021-11     81.041723      6  0.094645
+2021-12     65.803136      5  0.279222
+2022-01     76.472125      3  0.046163
+2025-06-09 19:03:38,738 - INFO - Time series plot saved: dao_analysis_results\stage3_4_analysis_20250609_190337\s3_4_timeseries_agreement_rate.png
+2025-06-09 19:03:38,776 - INFO - Correlation Analysis with Environmental Factors
+2025-06-09 19:03:38,780 - INFO - Correlation for td_current_eth_usdc_price: rho = -0.126, p = 0.00446 (Significant)
+2025-06-09 19:03:39,487 - INFO - Correlation for td_current_total_usdc_value: rho = 0.328, p = 3.12e-14 (Significant)
+2025-06-09 19:03:39,883 - INFO - Correlation for td_change90d_eth_usdc_price_change_pct: rho = -0.082, p = 0.0661 
+2025-06-09 19:03:40,257 - INFO - Correlation for td_change1y_eth_usdc_price_change_pct: rho = -0.025, p = 0.574 
+2025-06-09 19:03:40,634 - INFO - Correlation for td_change90d_total_usdc_value_change_pct: rho = 0.098, p = 0.0266 (Significant)
+2025-06-09 19:03:40,992 - INFO - Correlation for td_change1y_total_usdc_value_change_pct: rho = 0.338, p = 4.59e-15 (Significant)
+2025-06-09 19:03:41,652 - INFO - Correlation for avg_auction_price_eth: rho = 0.403, p = 3.22e-21 (Significant)
+2025-06-09 19:03:42,694 - INFO - Environmental feature correlations:
+                                          correlation_rho       p_value
+avg_auction_price_eth                            0.402618  3.220743e-21
+td_change1y_total_usdc_value_change_pct          0.338275  4.585377e-15
+td_current_total_usdc_value                      0.328315  3.123339e-14
+td_current_eth_usdc_price                       -0.125969  4.461615e-03
+td_change90d_total_usdc_value_change_pct         0.098387  2.659220e-02
+td_change90d_eth_usdc_price_change_pct          -0.081607  6.608326e-02
+td_change1y_eth_usdc_price_change_pct           -0.025000  5.740007e-01
+2025-06-09 19:03:42,698 - INFO - Market Period Analysis
+2025-06-09 19:03:42,702 - INFO - Market period distribution:
+market_period_90d
+Growth (> 10%)          222
+Decline (< -10%)        199
+Stable (-10% to 10%)     87
+Name: count, dtype: int64
+2025-06-09 19:03:42,709 - INFO - Market period statistics:
+                          mean  count       std
+market_period_90d                              
+Decline (< -10%)      0.618229    199  0.204158
+Growth (> 10%)        0.579452    222  0.226027
+Stable (-10% to 10%)  0.578665     87  0.246600
+2025-06-09 19:03:42,715 - INFO - Levene test p-value: 0.005
+2025-06-09 19:03:42,717 - INFO - Kruskal-Wallis: H = 3.159, p = 0.206
+2025-06-09 19:03:43,408 - INFO - Box plot saved: dao_analysis_results\stage3_4_analysis_20250609_190337\s3_4_boxplot_market_period_90d_vs_agreement_rate.png
+2025-06-09 19:03:43,430 - INFO - Stage 3.4 Environmental Factor Impact Analysis Complete
+2025-06-09 19:03:43,430 - INFO - Results saved in: dao_analysis_results\stage3_4_analysis_20250609_190337
+2025-06-09 19:03:43,431 - INFO - Log file: dao_analysis_results\stage3_4_analysis_20250609_190337\stage3_4_environment_impact_log.txt
